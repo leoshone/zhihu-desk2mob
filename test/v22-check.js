@@ -14,7 +14,7 @@ const T = (p, ms) => Promise.race([p, new Promise((_, j) => setTimeout(() => j(n
   await C.sleep(15000);
   const v = await Promise.race([C.evalJson(api, 'window.__z2mVersion||null', sid), new Promise((_, j) => setTimeout(() => j(new Error('t')), 9000))]);
   console.log('v =', v);
-  if (v !== '2.2.2') { console.log('FATAL: not 2.2.2 (got ' + v + ')'); process.exit(1); }
+  if (v !== '2.2.3') { console.log('FATAL: not 2.2.3 (got ' + v + ')'); process.exit(1); }
 
   let pass = 0, fail = 0;
   const ck = (c, l) => { console.log((c ? '  PASS ' : '  FAIL ') + l); c ? pass++ : fail++; };
@@ -53,6 +53,18 @@ const T = (p, ms) => Promise.race([p, new Promise((_, j) => setTimeout(() => j(n
     };
   })()`, sid), 12000);
   console.log('按钮状态:', JSON.stringify(ar));
+  // 背景样式检查（v2.2.3：浅色半透明）
+  const bg = await T(C.evalJson(api, `(() => {
+    const out = {};
+    const x = document.querySelector('button[aria-label="关闭"]');
+    if (x) { const cs = getComputedStyle(x); out.x = { bg: cs.backgroundColor, border: cs.borderColor }; }
+    const svg = document.querySelector('svg[class*="ZDI"][class*="ArrowLeft"]') || document.querySelector('svg[class*="ArrowLeft"]');
+    const b = svg ? svg.closest('[class*="css-"]') ? svg.parentElement.parentElement : null : null;
+    if (b) { const cs = getComputedStyle(b); out.back = { bg: cs.backgroundColor, border: cs.borderColor }; }
+    return out;
+  })()`, sid), 10000);
+  console.log('背景:', JSON.stringify(bg));
+  ck(bg && bg.x && bg.x.bg.includes('0.55') && bg.back && bg.back.bg.includes('0.55'), 'T0 两按钮浅色半透明背景 (rgba 255,255,255,.55)');
   if (!ar) { console.log('FATAL: 按钮不存在'); process.exit(1); }
 
   ck(ar.pos === 'fixed', 'T1 position:fixed（已钉住）');

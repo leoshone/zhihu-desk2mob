@@ -14,7 +14,7 @@ const T = (p, ms) => Promise.race([p, new Promise((_, j) => setTimeout(() => j(n
   await C.sleep(15000);
   const v = await Promise.race([C.evalJson(api, 'window.__z2mVersion||null', sid), new Promise((_, j) => setTimeout(() => j(new Error('t')), 9000))]);
   console.log('v =', v);
-  if (v !== '2.2.0') { console.log('FATAL: not 2.2.0 (got ' + v + ')'); process.exit(1); }
+  if (v !== '2.2.1') { console.log('FATAL: not 2.2.1 (got ' + v + ')'); process.exit(1); }
 
   let pass = 0, fail = 0;
   const ck = (c, l) => { console.log((c ? '  PASS ' : '  FAIL ') + l); c ? pass++ : fail++; };
@@ -60,6 +60,17 @@ const T = (p, ms) => Promise.race([p, new Promise((_, j) => setTimeout(() => j(n
   ck(ar.top + ar.h > ar.vh - 250, 'T3 底部区域（zoom 换算含 safe-area 余量）');
   ck(ar.hitSelf, 'T4 可点（命中自身）');
   ck(ar.text.indexOf('评论回复') !== -1, 'T5 文本正确（评论回复）');
+
+  // 对齐检查：×按钮与‹回复按钮同排（bot 差 ≤ 40px，zoom 换算余量）
+  const xr = await T(C.evalJson(api, `(() => {
+    const b = document.querySelector('button[aria-label="关闭"]');
+    if (!b) return null;
+    const r = b.getBoundingClientRect();
+    return { l: Math.round(r.left), bot: Math.round(r.bottom), cx: Math.round(r.left + r.width / 2) };
+  })()`, sid), 10000);
+  console.log('×按钮:', JSON.stringify(xr), '| ‹回复 bot:', ar.bot);
+  const backBot = ar.top + ar.h; const botDiff = xr ? Math.abs(xr.bot - backBot) : 999;
+  ck(botDiff <= 40, 'T3b 两按钮底部对齐（bot 差 ' + botDiff + 'px）');
 
   // CDP 点击 → 应回到评论列表（弹层还在，线程收起）
   await api.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: Math.round(ar.left + ar.w / 2), y: Math.round(ar.top + ar.h / 2), button: 'left', clickCount: 1 }, sid);

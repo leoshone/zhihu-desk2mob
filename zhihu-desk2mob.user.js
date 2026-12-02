@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         知乎桌面版·手机单列适配 (Zhihu Desktop for Mobile)
 // @namespace    zhihu2mob
-// @version      1.9.28
-// @description  在 Kiwi/Chrome「桌面版网站」模式下，把知乎桌面版重排为手机单列、正常字号。适配首页/问答/专栏，评论可正常展开收起；评论弹层支持返回键关闭，并修正其顶部不可达/右侧裁切（且**不再能被横向滑动推走**）；发布框去掉会撑高布局的「同时发布到想法」、按钮与头像尺寸归一；评论/正文里点开的图片查看器补偿反缩放，放大的图片回到屏幕中央显示（此前会整体跑出屏幕、只露一角；v1.4.16 起改为跟随知乎逐帧动画持续复位；**v1.4.17 起另支持正文图的第二种查看器——放大图直接挂在 body 下、类名全是 emotion hash，此前完全没被接管、图停在屏幕外**）；清掉右边缘残留的侧栏/页脚（帮助中心、举报中心、关于知乎等）；限制双指缩小——内容不会被缩到小于「恰好铺满」，不会变成半屏小字；正文字号按「屏上换算因子」微调（1.00，靠收窄列宽实现，不改 font-size）；**块状版式去掉内容列两侧的灰色留白，让块铺满整列（块与块之间的灰色间隔保留）**；隐藏首页「写想法」卡片里塌成竖排的「同步到圈子」、并把「发想法」按钮收进屏幕内完整可见；首页信息流的封面缩略图按正文行数定尺寸（默认 3 行，宽 190 → 152px），上下与文字精确对齐，正文在封面右侧与**下方**环绕（不再是窄列）；**卡片底部的「赞同 / 评论 / 收藏 …」操作栏在窄列里自动换行，右侧那几个按钮不再被屏幕裁掉（此前「赞同 7435 / 269 条评论 / 327 / 137 / 分享」只露到 327）**；问题页滚动后的吸顶标题栏里，「标题」与「关注问题」按钮压成一行（都缩小、标题左移，可见字数从 6.8 字提到 8.6 字）；**热榜页的条目缩略图按标题行数定尺寸（默认 2 行高，宽 190 → 81px），「N 万热度/分享」行收回文档流不再叠在摘要上（并连同知乎那块写死 190x105 的 ::after 灰色占位一起缩小，图片缩小后不再露灰边）**；**专栏页「推荐专栏」列表卡片里那张右侧的文章预览图也按正文行数缩小（默认 3 行，图底对齐第 3 行文字底），正文从第 4 行起回落全宽（不再是图片旁的窄列）**；**修掉圈子（PinItem）图文网格里缩略图被撑成竖图高、溢出格子盖住下方「评论」栏的问题**；**圈子页底部「与圈友分享你的想法…」浮动框下移、并在页面上水平居中（框内图标与文案保持知乎默认）**；**专栏文章底部「推荐阅读」横滑轮播改为第一张卡片对齐正文左缘、完整可见，其余卡片由右往左滑出可见（原版居中对齐会把第一张挤出屏幕左边、被裁掉）；且「推荐阅读」标题与第一张卡片都与正文一样保留左留白、不顶到手机边缘**；**登录/注册页（v1.4.18 起）去掉撑满首屏的背景插画、隐藏「打开知乎App」二维码推广面板，登录卡片占满整列——手机号/密码等输入区域不再被屏幕右缘裁掉**；**个人主页（v1.4.19 起）清掉桌面出血负 margin 与 content-box 撑宽、头像独立成行居中、名字/签名/「关注他·发私信」占满整行不再互相遮挡、正文解除 524px 写死宽度，顶部导航可横向滑动；v1.4.20 修复吸顶 tab 条 portal 叠在顶部导航上的错乱；v1.4.21 隐藏顶部导航壳的横向滚动条（新内核下显示为「关注」下方灰色横线）**；**v1.5.0 适配知乎 2026-11 改版（新增桌面左侧栏 + 新顶部导航 LeanAppHeaderBar）：按几何特征识别并隐藏左侧栏（入口在顶栏都有，属去重不砍功能），内容区壳与列容器解除桌面写死宽（1104/784px）收回满宽，内容壳内拒绝收缩的 320px 右栏（个人主页/搜索页把内容挤成 38px 竖排的元凶）一并隐藏，问题页隐藏按钮行左侧 24px 竖排数据窄条（好问题/评论/关注/浏览在窄列糊成一片），个人主页隐藏新版吸顶 tab 条 portal（.ProfileMain-contents），圈子页成员头像行允许换行（此前横排溢出屏幕 746px），新增 CFG.forceSW 调试口子供桌面环境复现真机窄列；v1.5.1 修右栏隐藏被记忆化挡住（搜索/个人主页的右栏异步渲染，首拍处理时不存在、之后永远漏网，真机 search 页 main 被挤成 38px 竖排——右栏与内容壳改每拍重查）；走查 8 页（首页/热榜/问答/专栏/个人主页/登录/圈子/搜索）DOM 断言全部 0 溢出；v1.5.5 修顶部导航 tab 消失（tab 容器 flex-basis 704px 被窄行收缩压成 0，导航壳内全部 flex-shrink:0 靠横滑），问题页恢复 12px 侧边距（新版问题页去掉了块内边距、bleedEdges 前提失效致标题/按钮贴边）；v1.5.6b 修 wrap 条件漏洞（回答页按钮行本身 254px < 列宽，行宽条件永不成立 → wrap 改无条件写）；v1.5.6 修回答页（/question/x/answer/y）问题头三按钮与数据重叠（数据窄条被压成 0 宽，隐藏条件去掉宽度下限）、底部浮动操作栏加 12px 内边距不再贴边；v1.5.2 隐藏首页右缘竖排残留（创作中心/ICP 备案 24px 竖条）；v1.5.3 修复新版写想法卡片：快捷入口行（提问/写回答/发视频…）允许换行+文字 nowrap（此前被压成 54px 逐字竖排），「发想法」按钮壳移动到工具栏下方独立一行右对齐；v1.6.0~1.6.3 内容壳 40px padding 收敛为全站统一 16px（谷歌移动搜索/知乎 App 等主流一致，此前 52px 每侧、内容利用率仅 71%），底部浮动操作栏同步 16px（此前画在 x=298 溢出列外，relative 左移会压到视频图标）**；v1.9.17 重写评论「回复线程」的返回键语义——不再用 display 手术模拟视图切换（真机上会把知乎自己的切换钉死，导致「第二次点查看全部回复点不动」），改为返回时点知乎自带的 ‹（实测要打到它的父级 SPAN，点 svg 图标本身无效）原生回列表，历史哨兵恒为一层且用户手动退层时主动撤回——「从回复页返回却跳过评论页直接回问答页」「按了返回没反应」「关掉评论弹层要多按一次返回」「关弹层的关闭动画里连按返回会直接退出问答页」等错位问题一并消失；v1.9.20 起每拍校验「弹层/线程可见 ⇔ 栈顶有哨兵」的不变式（消灭一切补压空窗），且弹层关闭失败时自动放行返回键（宁可关不掉也不吞键卡死）。提示：需配合浏览器「请求桌面版网站」开关使用；未开桌面模式时脚本自动不生效。
+// @version      2.0.0
+// @description  v2.0.0 移除评论弹层的历史哨兵/返回键接管/左缘滑动拦截/×按钮接管（不稳定，返回行为完全交还浏览器与知乎）；保留弹层布局修正与内联评论滚动定位。在 Kiwi/Chrome「桌面版网站」模式下，把知乎桌面版重排为手机单列、正常字号。适配首页/问答/专栏，评论可正常展开收起；评论弹层支持返回键关闭，并修正其顶部不可达/右侧裁切（且**不再能被横向滑动推走**）；发布框去掉会撑高布局的「同时发布到想法」、按钮与头像尺寸归一；评论/正文里点开的图片查看器补偿反缩放，放大的图片回到屏幕中央显示（此前会整体跑出屏幕、只露一角；v1.4.16 起改为跟随知乎逐帧动画持续复位；**v1.4.17 起另支持正文图的第二种查看器——放大图直接挂在 body 下、类名全是 emotion hash，此前完全没被接管、图停在屏幕外**）；清掉右边缘残留的侧栏/页脚（帮助中心、举报中心、关于知乎等）；限制双指缩小——内容不会被缩到小于「恰好铺满」，不会变成半屏小字；正文字号按「屏上换算因子」微调（1.00，靠收窄列宽实现，不改 font-size）；**块状版式去掉内容列两侧的灰色留白，让块铺满整列（块与块之间的灰色间隔保留）**；隐藏首页「写想法」卡片里塌成竖排的「同步到圈子」、并把「发想法」按钮收进屏幕内完整可见；首页信息流的封面缩略图按正文行数定尺寸（默认 3 行，宽 190 → 152px），上下与文字精确对齐，正文在封面右侧与**下方**环绕（不再是窄列）；**卡片底部的「赞同 / 评论 / 收藏 …」操作栏在窄列里自动换行，右侧那几个按钮不再被屏幕裁掉（此前「赞同 7435 / 269 条评论 / 327 / 137 / 分享」只露到 327）**；问题页滚动后的吸顶标题栏里，「标题」与「关注问题」按钮压成一行（都缩小、标题左移，可见字数从 6.8 字提到 8.6 字）；**热榜页的条目缩略图按标题行数定尺寸（默认 2 行高，宽 190 → 81px），「N 万热度/分享」行收回文档流不再叠在摘要上（并连同知乎那块写死 190x105 的 ::after 灰色占位一起缩小，图片缩小后不再露灰边）**；**专栏页「推荐专栏」列表卡片里那张右侧的文章预览图也按正文行数缩小（默认 3 行，图底对齐第 3 行文字底），正文从第 4 行起回落全宽（不再是图片旁的窄列）**；**修掉圈子（PinItem）图文网格里缩略图被撑成竖图高、溢出格子盖住下方「评论」栏的问题**；**圈子页底部「与圈友分享你的想法…」浮动框下移、并在页面上水平居中（框内图标与文案保持知乎默认）**；**专栏文章底部「推荐阅读」横滑轮播改为第一张卡片对齐正文左缘、完整可见，其余卡片由右往左滑出可见（原版居中对齐会把第一张挤出屏幕左边、被裁掉）；且「推荐阅读」标题与第一张卡片都与正文一样保留左留白、不顶到手机边缘**；**登录/注册页（v1.4.18 起）去掉撑满首屏的背景插画、隐藏「打开知乎App」二维码推广面板，登录卡片占满整列——手机号/密码等输入区域不再被屏幕右缘裁掉**；**个人主页（v1.4.19 起）清掉桌面出血负 margin 与 content-box 撑宽、头像独立成行居中、名字/签名/「关注他·发私信」占满整行不再互相遮挡、正文解除 524px 写死宽度，顶部导航可横向滑动；v1.4.20 修复吸顶 tab 条 portal 叠在顶部导航上的错乱；v1.4.21 隐藏顶部导航壳的横向滚动条（新内核下显示为「关注」下方灰色横线）**；**v1.5.0 适配知乎 2026-11 改版（新增桌面左侧栏 + 新顶部导航 LeanAppHeaderBar）：按几何特征识别并隐藏左侧栏（入口在顶栏都有，属去重不砍功能），内容区壳与列容器解除桌面写死宽（1104/784px）收回满宽，内容壳内拒绝收缩的 320px 右栏（个人主页/搜索页把内容挤成 38px 竖排的元凶）一并隐藏，问题页隐藏按钮行左侧 24px 竖排数据窄条（好问题/评论/关注/浏览在窄列糊成一片），个人主页隐藏新版吸顶 tab 条 portal（.ProfileMain-contents），圈子页成员头像行允许换行（此前横排溢出屏幕 746px），新增 CFG.forceSW 调试口子供桌面环境复现真机窄列；v1.5.1 修右栏隐藏被记忆化挡住（搜索/个人主页的右栏异步渲染，首拍处理时不存在、之后永远漏网，真机 search 页 main 被挤成 38px 竖排——右栏与内容壳改每拍重查）；走查 8 页（首页/热榜/问答/专栏/个人主页/登录/圈子/搜索）DOM 断言全部 0 溢出；v1.5.5 修顶部导航 tab 消失（tab 容器 flex-basis 704px 被窄行收缩压成 0，导航壳内全部 flex-shrink:0 靠横滑），问题页恢复 12px 侧边距（新版问题页去掉了块内边距、bleedEdges 前提失效致标题/按钮贴边）；v1.5.6b 修 wrap 条件漏洞（回答页按钮行本身 254px < 列宽，行宽条件永不成立 → wrap 改无条件写）；v1.5.6 修回答页（/question/x/answer/y）问题头三按钮与数据重叠（数据窄条被压成 0 宽，隐藏条件去掉宽度下限）、底部浮动操作栏加 12px 内边距不再贴边；v1.5.2 隐藏首页右缘竖排残留（创作中心/ICP 备案 24px 竖条）；v1.5.3 修复新版写想法卡片：快捷入口行（提问/写回答/发视频…）允许换行+文字 nowrap（此前被压成 54px 逐字竖排），「发想法」按钮壳移动到工具栏下方独立一行右对齐；v1.6.0~1.6.3 内容壳 40px padding 收敛为全站统一 16px（谷歌移动搜索/知乎 App 等主流一致，此前 52px 每侧、内容利用率仅 71%），底部浮动操作栏同步 16px（此前画在 x=298 溢出列外，relative 左移会压到视频图标）**；v1.9.17 重写评论「回复线程」的返回键语义——不再用 display 手术模拟视图切换（真机上会把知乎自己的切换钉死，导致「第二次点查看全部回复点不动」），改为返回时点知乎自带的 ‹（实测要打到它的父级 SPAN，点 svg 图标本身无效）原生回列表，历史哨兵恒为一层且用户手动退层时主动撤回——「从回复页返回却跳过评论页直接回问答页」「按了返回没反应」「关掉评论弹层要多按一次返回」「关弹层的关闭动画里连按返回会直接退出问答页」等错位问题一并消失；v1.9.20 起每拍校验「弹层/线程可见 ⇔ 栈顶有哨兵」的不变式（消灭一切补压空窗），且弹层关闭失败时自动放行返回键（宁可关不掉也不吞键卡死）。提示：需配合浏览器「请求桌面版网站」开关使用；未开桌面模式时脚本自动不生效。
 // @match        https://www.zhihu.com/*
 // @match        https://zhuanlan.zhihu.com/*
 // @run-at       document-body
@@ -83,8 +83,8 @@
     // 反缩放：限制「手工缩小」——捏合缩到小于「恰好铺满」时拉回铺满，
     // 不允许把页面缩成半屏小字（用户要求）。只挡缩小，放大不受影响。
     limitZoomOut: true,
-    // 评论弹层：点开时压入一条哨兵历史，返回键（手势/按钮）关闭弹层
-    commentBack: true,
+    // 评论弹层历史接管（哨兵/返回键拦截）已在 v2.0.0 移除——保留字段仅为兼容旧配置
+    commentBack: false,
     // 评论弹层：修正定位（卡片顶部对齐 + 宽度收进屏幕）
     fixCommentLayout: true,
     // 内联评论区（2026-11 改版后窄列点「N 条评论」不再弹层、而是就地展开在文档流深处，
@@ -1131,18 +1131,11 @@
   //     此时按返回会直接离开知乎，而不是关闭弹层。
   //   · 卡片高度取决于已加载的评论条数，所以垂直溢出并非每次都能复现 ——
   //     该分支已用受控夹具单测覆盖（test/test-modal-layout.js）。
-  // 因此这里：① 打开时压入一条哨兵历史，返回键 popstate 时关闭弹层；
-  //           ② 只在「卡片越界」时把容器改为顶部对齐、把卡片收进屏幕。
+  // v2.0.0 重构：①② 中的历史哨兵/返回键接管全部移除（不稳定，见版本注释），
+  //           只保留 ② 布局修正与内联评论滚动定位；返回行为完全交还浏览器与知乎。
   // ============================================================
   const MODAL_SEL = '.Modal-content';
-  const CLOSE_SEL = '[aria-label="关闭"]';
 
-  let guardPushed = false;   // 哨兵历史条目是否处于已压入状态
-  let armAt = 0;             // 最近一次压入哨兵的时刻（反向清理的宽限期，见 syncCommentModal）
-  let quietClose = 0;        // 关闭动画保护窗的截止时刻（声明提前避免 TDZ，见 popstate/closeCommentModal）
-  let lastPopstateAt = 0;    // 最近一次用户手势返回（popstate）的时刻——tick 与之竞争的静默期基准
-  let selfPop = false;       // 标记「由脚本主动 history.back()」，用于区分用户返回
-  let selfPopBypass = false; // ×按钮路径：脚本 back 产生的 popstate 仍要走完整分派
   let modalWasOpen = false;  // 上一拍的弹层开关状态
 
   // ⚠️ v1.9.16：`.Modal-content` 在页面上**恒存在一份隐藏预渲染副本**（真机实测：
@@ -1210,117 +1203,6 @@
         card.style.setProperty('align-self', 'stretch', 'important');
       }
     }
-    // ③ 关闭按钮接管：视口外的废弃按钮 relocation 到可见位置并绑自有关闭逻辑
-    relocateCloseButton();
-  }
-
-  // ============ × 关闭按钮接管（v1.9.24，配合 edgeGuard 的返回替代） ============
-  // 知乎 2026-11 版弹层的关闭按钮 [aria-label=关闭] 是废弃控件：挂在弹层容器上但
-  // ①被视口外放置（x≈1010 > 屏宽 980）②没有绑定任何事件（fiber props.onClick 存在
-  // 但依赖合成事件字段，DOM click 无法触发其实际逻辑——真实点击/指针序列/CDP touch
-  // 全部无效）。用户实测在 fresh 渲染态点它弹层正常关闭（走 React 正常委托路径），
-  // 失效只出现在个别渲染态。
-  // 策略：弹层可见时把这个按钮 relocation 到弹层右上角（视口内、可点、可见），
-  // 并绑自有 handler（history.back() 走完整分派）作为「× 关闭」。这个按钮同时也是
-  // 「左缘滑动拦截」（edgeGuard）的视觉锚点——用户左缘滑=返回≈点×，双通道等价。
-  function relocateCloseButton() {
-    const btn = document.querySelector(CLOSE_SEL);
-    if (!btn) return;
-    const r = btn.getBoundingClientRect();
-    const inView = r.left >= 0 && r.right <= innerWidth && r.width >= 20 && r.height >= 20;
-    if (inView && btn.__z2mRelocated) return;    // 已就位且在视口内，不重复处理
-    btn.__z2mRelocated = true;
-    const st = btn.style;
-    st.setProperty('position', 'fixed', 'important');
-    st.setProperty('right', '12px', 'important');
-    st.setProperty('top', '12px', 'important');
-    st.setProperty('left', 'auto', 'important');
-    st.setProperty('width', '44px', 'important');
-    st.setProperty('height', '44px', 'important');
-    st.setProperty('min-width', '44px', 'important');
-    st.setProperty('padding', '0', 'important');
-    st.setProperty('margin', '0', 'important');
-    st.setProperty('border-radius', '22px', 'important');
-    st.setProperty('background', 'rgba(0,0,0,0.5)', 'important');
-    st.setProperty('color', '#fff', 'important');
-    st.setProperty('z-index', '2147483647', 'important');
-    st.setProperty('display', 'flex', 'important');
-    st.setProperty('align-items', 'center', 'important');
-    st.setProperty('justify-content', 'center', 'important');
-    const svg = btn.querySelector('svg');
-    if (svg) {
-      svg.style.setProperty('width', '24px', 'important');
-      svg.style.setProperty('height', '24px', 'important');
-      svg.style.setProperty('min-width', '24px', 'important');
-      svg.style.setProperty('min-height', '24px', 'important');
-    }
-    if (!btn.__z2mCloseHandler) {
-      btn.__z2mCloseHandler = true;
-      let lastHit = 0;                            // pointerup+click 双触发节流
-      const h = (e) => {
-        if (!alive()) return;
-        e.preventDefault();
-        e.stopPropagation();
-        const now = Date.now();
-        if (now - lastHit < 800) return;
-        lastHit = now;
-        LOG('×-button → back (bypass)');
-        // 走真 popstate（唯一 100% 可靠的关弹层通道）：backOnce 的 selfPop 会吞分派，
-        // 所以设 selfPopBypass 让这次 popstate 继续走完整分派（关弹层/退线程）。
-        selfPopBypass = true;
-        quietClose = 0;                           // bypass 路径不需要桥（popstate 即消费）
-        backOnce();
-      };
-      btn.addEventListener('pointerup', h, { capture: true });
-      btn.addEventListener('click', h, { capture: true });
-      btn.addEventListener('touchend', h, { capture: true });
-    }
-    LOG('close button relocated to viewport');
-  }
-
-  // 压入一条哨兵历史：返回键会先消费它，而不是直接离开知乎
-  // 「栈顶是否已经有哨兵」以 history.state 为唯一真相（不用本地布尔值）：
-  // 刷新后本地变量归零、栈里的哨兵却还在，用布尔值会**多压一层** → 又回到残留层错位。
-  function sentinelOnTop() {
-    const st = history.state;
-    return !!(st && (st.z2mComment === 1 || st.z2mThread === 1));
-  }
-  function pushGuard() {
-    if (sentinelOnTop()) { guardPushed = true; return; }
-    try {
-      history.pushState({ z2mComment: 1 }, '', location.href);
-      guardPushed = true; armAt = Date.now(); LOG('push sentinel');
-    } catch (e) { guardPushed = false; }
-  }
-
-  // 弹层被别的方式关掉（点关闭/收起）时撤掉哨兵，避免用户多按一次返回。
-  // 安全点：只有当哨兵仍是「当前历史条目」时才回退它。若期间用户已经导航
-  // （例如在弹层里点进了某个链接），当前条目已经不是哨兵，此时 history.back()
-  // 会把用户的导航撤销掉，所以必须跳过。
-  // v1.9.14：dropGuard/popstate 的 z2mThread 清理改为**循环退层**——旧版只退一层，
-  // 栈里多次进出累积的多层 z2mThread 残留会让用户下一次返回「先弹残留层 → 视图已是
-  // 列表态 → 误触发关弹层」（真机实锤：用户页栈里堆了 7 层残留）。
-  function backOnce() {
-    selfPop = true;
-    try { history.back(); } catch (e) { selfPop = false; }
-  }
-  function dropGuard() {
-    // 不依赖本地布尔值：刷新后 guardPushed=false 但栈里可能还有哨兵（旧的 / 上一次会话的）。
-    // 只要**当前条目是哨兵**就退，落到非哨兵条目即停（真实导航绝不撤销）。
-    guardPushed = false;
-    const step = () => {
-      const cur = history.state;
-      if (cur && (cur.z2mThread === 1 || cur.z2mComment === 1)) { LOG('drop sentinel'); backOnce(); }
-    };
-    step();
-    // back 异步生效：链式复查，最多 10 层防失控
-    let n = 0;
-    const recheck = () => {
-      if (n++ >= 10) return;
-      const cur = history.state;
-      if (cur && (cur.z2mThread === 1 || cur.z2mComment === 1)) { backOnce(); setTimeout(recheck, 150); }
-    };
-    setTimeout(recheck, 150);
   }
 
   // 按「真实指针序列」点一个控件。
@@ -1346,77 +1228,19 @@
     } catch (e) { return false; }
   }
 
-  // 关闭弹层（v1.9.25 重写）：
-  // ⚠️ 绝不能点知乎的 [aria-label=关闭] 按钮——v1.9.24 起它被我们 relocation 并绑了
-  // 自有 handler（backOnce），closeCommentModal 点它 = 递归触发 handler = 消费自己
-  // 刚 rearm 的哨兵 = 空转（真机日志实锤：×-button → back 与 close 互相嵌套）。
-  // 知乎该按钮本就无事件绑定（废弃控件），点击它从来不能真正关弹层。
-  // 现役关闭通道只有 Escape（部分渲染态有效）+ 失败放行（v1.9.20）。
-  function closeCommentModal() {
-    sendEscape();
-    // 兜底：一拍之后若仍开着，再补一发 Escape
-    setTimeout(() => {
-      if (modalEl()) sendEscape();
-    }, 350);
-    // 动画结束点：确认结果。失败 → 退桥放行（返回键交还浏览器），成功 → 退桥归零。
-    setTimeout(() => {
-      if (!alive()) return;
-      quietClose = 0;
-      if (modalEl()) {
-        LOG('close FAILED — release guard');
-        drainSentinels();
-      } else {
-        drainSentinels();
-      }
-    }, 650);
-  }
-
-  function sendEscape() {
-    const t = document.activeElement || document.body;
-    const ev = new KeyboardEvent('keydown', {
-      key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true,
-    });
-    try { t.dispatchEvent(ev); } catch (e) {}
-    try { document.dispatchEvent(ev); } catch (e) {}
-  }
-
-  // 每拍同步弹层状态：处理「打开 → 压哨兵 / 关闭 → 撤哨兵」
+  // 每拍同步弹层状态（v2.0.0：不再压/撤哨兵，只做关闭边沿的滚动锚点恢复与布局修正）
   function syncCommentModal() {
     const open = !!modalEl();
     if (open && !modalWasOpen) {
       modalWasOpen = true;
-      if (CFG.commentBack) pushGuard();
     } else if (!open && modalWasOpen) {
       modalWasOpen = false;
-      dropGuard();
-      // v1.9.12：从「回复线程弹层」关闭时恢复滚动锚点。这类弹层（内联评论 →「查看全部
-      // N 条回复」打开）关闭后知乎把视口留在回答正文深处——用户看到「跳过了评论页，
-      // 直接回到问答正文」。恢复到点「查看全部回复」前的滚动位置 = 回到评论列表所在处。
+      // 从「回复线程弹层」关闭时恢复滚动锚点：关闭后知乎把视口留在回答正文深处，
+      // 恢复到点「查看全部回复」前的滚动位置 = 回到评论列表所在处。
       if (preThreadScroll && Date.now() < preThreadScroll.until) {
         const anchor = preThreadScroll;
         preThreadScroll = null;
         setTimeout(() => { try { window.scrollTo(0, anchor.y); } catch (e) {} }, 120);
-      }
-    }
-    // v1.9.20 不变式（每拍校验，MutationObserver 回调是微任务、每帧都跑）：
-    //   「弹层可见 || 线程可见」 ⇔ 「栈顶有哨兵」——两个方向都强制收敛：
-    //   · 可见而栈顶没有 → 立刻补压（消灭 popstate 里 250ms 延迟补压的空窗：
-    //     线程→列表返回后 0~250ms 内栈顶无哨兵，用户连按两次返回就会漏出原生后退退出页面）；
-    //   · 不可见而栈顶还有（且过了 1.5s 宽限）→ 退掉（用户自己点 ‹ / 自己收起评论区的场景）。
-    // pushGuard / dropGuard 都幂等，每拍调用不会多压/多退。
-    if (CFG.commentBack) {
-      const uiOpen = !!(open || threadBackArrow());
-      if (uiOpen && !sentinelOnTop()) {
-        // ⚠️ 正向补压仅在「距上次 popstate ≥ 600ms」时由 tick 执行。
-        // popstate 路径自己会 rearm；tick 在手势返回后立即插一脚 pushState 会与
-        // Chrome 预测式返回手势的预览期竞争（renderer 忙 = 判定无响应 = 直通系统返回）。
-        if (Date.now() - lastPopstateAt > 600) { pushGuard(); LOG('tick rearm (invariant)'); }
-      } else if (!uiOpen && sentinelOnTop() && Date.now() - armAt > 1500
-               && Date.now() - lastPopstateAt > 2500
-               && Date.now() > quietClose) {
-        // 反向清理同样避开手势返回后的窗口：popstate 分支自己会 drain，
-        // tick 抢跑会引发连续 backOnce，同样的竞争。
-        LOG('tick drop (invariant)'); dropGuard();
       }
     }
     if (open) fixCommentModal();
@@ -1525,14 +1349,8 @@
   //        落进「关弹层」分支 = 用户说的「跳过评论页直接回问答页」。
   //   （现场证据：用户页 .Modal-content 里躺着 4 个 inline display:none 的线程尸体 + 1 个
   //     可见线程 + 列表 inline flex；history.state 顶层是 z2mThread 而画面是列表 —— 典型错位。）
-  // v1.9.16 新模型：
-  //   · **不再碰 display**，列表/线程切换完全交给知乎；
-  //   · 哨兵**恒为一层**：弹层打开压一层 {z2mComment}；返回键弹出后按当前 UI 决定，需要继续
-  //     守弹层就**立刻补压**（re-arm）。栈里永远不会出现第二层哨兵 → 没有残留可错位；
-  //   · 返回键语义 = 撤销当前 UI 的一层（只看**当前画面**，不看弹出的那层是哪种哨兵）：
-  //       线程视图可见 → 点知乎自己的 ‹（原生回到列表）→ 弹层还在就补压哨兵继续守；
-  //       列表视图     → 关弹层（不再补压）；内联线程 → 收起并把视口带回原评论区。
-  //   · 旧版本遗留的多层哨兵在启动时静默排空（drainSentinels），一次性清账。
+  // v2.0.0：threadBackArrow/leaveThreadView 不再被返回键分派调用，仅保留定义供
+  // 诊断口子（__z2mDiag）与可能的后续排查使用。
   function threadBackArrow() {
     // 只认「用户真能看到的」那颗箭头。知乎的线程视图会留**隐藏副本**（同一份内容
     // opacity:0 / 在视口外），只判 rect 会把副本当成当前线程，点它毫无反应。
@@ -1568,19 +1386,6 @@
                 || getComputedStyle(el).cursor === 'pointer')) el = el.parentElement;
     return clickLikeUser((el && el !== document.body) ? el : svg.parentElement);
   }
-  // 补压哨兵（re-arm）：让「栈顶恒有一条哨兵」这个不变式重新成立（幂等，见 pushGuard）
-  function rearmGuard() { pushGuard(); }
-  // 静默排空残留哨兵。仅用于清理**旧版本**留下的层（新版恒为一层、不会产生残留）：
-  // 每 150ms 退一层，落到非 z2m 条目即停，最多 10 层防失控。
-  function drainSentinels(depth) {
-    const n = depth || 0;
-    if (n >= 10) return;
-    const cur = history.state;
-    if (cur && (cur.z2mThread === 1 || cur.z2mComment === 1)) {
-      backOnce();
-      setTimeout(() => drainSentinels(n + 1), 260);
-    }
-  }
   // 点「查看全部 N 条回复」：只记录「内联入口」的滚动锚点，**不再压哨兵、不再碰 display**。
   // v1.9.12 的锚点用途：内联评论 → 独立回复页弹层（点时弹层不存在，点击后知乎新开一个
   // 只有线程视图的弹层）关闭后，知乎会把视口留在回答正文深处，用户看到「跳过评论页」。
@@ -1591,98 +1396,13 @@
     if (!b) return;
     const t = (b.textContent || '').replace(/[\u200b\u200c\u200d\ufeff]/g, '');
     if (!/查看全部\s*[\d,]*\s*条回复/.test(t)) return;
-    // 进线程视图 = 多出一层 UI。**内联入口也要有哨兵**（这一页的评论是就地展开的，
-    // 没有弹层），否则返回键会直接把用户带离页面。pushGuard 幂等：栈顶已有就不再加。
+    // v2.0.0：只记录滚动锚点（关闭后回到评论列表位置），不再压哨兵
     if (!modalEl()) preThreadScroll = { y: Math.round(scrollY), until: Date.now() + 60000 };
-    if (CFG.commentBack) pushGuard();
   }, true);
 
-  // 返回键：弹出栈顶哨兵后，按**当前 UI**决定回到哪一层（不看弹出的那层是什么类型）
-  // 返回键保护窗：closeCommentModal 点完按钮后，知乎做 ~350ms 关闭动画，期间弹层
-  // 仍在（逐帧实测：点击后 344ms 才 dom=0）。若用户在动画里再按返回，栈顶已无哨兵
-  // → 浏览器原生后退 = 直接退出问答页（实测复现）。所以关弹层后立刻补一层「过桥哨兵」，
-  // 等动画结束确认弹层真没了再退掉它（quietClose 窗口内 popstate 只做标记）。
-  window.addEventListener('popstate', () => {
-    if (!alive()) return;
-    if (selfPop) {
-      selfPop = false;
-      if (!selfPopBypass) return;          // 普通 backOnce：吞掉（tick/drain 语义）
-      selfPopBypass = false;               // ×路径：继续走完整分派
-      LOG('popstate bypass (× path)');
-      // 落到下方正常分派逻辑（guardPushed=false 之后）
-    }
-    if (!CFG.commentBack) return;        // 用户关掉了「返回键关弹层」，一切交还浏览器
-    // 关闭动画窗口内又按了一次返回：栈顶是桥哨兵，退掉它 = 用户看到的「关闭」，
-    // UI 不再动（closeCommentModal 的 waiter 会收尾）。
-    if (Date.now() < quietClose) { LOG('popstate in quiet window'); drainSentinels(); return; }
-    guardPushed = false;                 // 栈顶哨兵已被用户弹出
-    LOG('popstate modal=' + !!modalEl() + ' arrow=' + !!threadBackArrow());
-    const leftThread = leaveThreadView();      // ① 线程视图 → 点知乎自己的 ‹ 原生回列表
-    // ⚠️ v1.9.22 关键：rearm 必须无条件立即执行（先于任何 UI 动作/分支判断）。
-    // 用户实测：弹层关闭动画 ~350-650ms 内，Chrome 手势返回会把「上一个文档条目」
-    // 退掉（tab 栈耗尽 → 关 tab 回桌面）。桥哨兵必须零延迟补上，保证任何时刻
-    // Chrome 手势预览都看得到 backHistory ≥ 1。waiter 确认弹层关闭后再退掉它。
-    rearmGuard();
-    if (!leftThread) {
-      // ② 不在线程视图：弹层还开着就关掉（waiter 确认关闭后由 drain 退桥）
-      if (modalEl()) {
-        quietClose = Date.now() + 500;
-        closeCommentModal();
-        return;
-      }
-      drainSentinels();
-      return;
-    }
-    // ③ 刚点完 ‹：知乎是异步把线程节点摘掉的。先**同步补压**守住（用户连按第二下的保护，
-    //    不能等 tick——tick 有 600ms 静默期防手势竞争）。若 300ms 后发现弹层真没了
-    //    （内联线程收起），waiter 再把这条哨兵退掉。
-    rearmGuard();
-    setTimeout(() => {
-      if (!alive()) return;
-      if (threadBackArrow() || modalEl()) return;
-      LOG('post-‹ waiter: modal gone, release');
-      drainSentinels();
-      if (preThreadScroll && Date.now() < preThreadScroll.until) {
-        const anchor = preThreadScroll;
-        preThreadScroll = null;
-        setTimeout(() => { try { window.scrollTo(0, anchor.y); } catch (e) {} }, 80);
-      }
-    }, 300);
-  });
+  // v2.0.0：返回键不再接管——哨兵/popstate 分派全部移除，返回行为完全交还浏览器与知乎。
 
-  // ---- 左缘滑动拦截（v1.9.23，预测式返回手势的工程对策）----
-  // Android 16 + Quetta(targetSdk 36) 预测式返回：手势预览期 Chrome 只描述「文档级回退」，
-  // pushState 哨兵不参与预览 → 弹层态滑返回偶发直接 finish Activity（无任何网页事件）。
-  // 对策：弹层/线程可见时，把「从屏幕左缘开始向右滑」的触摸在 capture 阶段吞掉并
-  // 转成 history.back()——用户手势体验不变（滑左缘=返回），但事件在网页层被消费，
-  // 系统手势识别收不到 touch（preventDefault 阻断），不再误退页面。
-  (function edgeGuard() {
-    if (CFG.commentBack !== true) return;
-    let sx = 0, sy = 0, armed = false, tracked = false;
-    document.addEventListener('touchstart', (e) => {
-      if (!alive()) return;
-      tracked = false;
-      if (e.touches.length !== 1) return;
-      const t = e.touches[0];
-      const uiOpen = !!modalEl() || !!threadBackArrow();
-      if (!uiOpen) return;                       // 只有弹层/线程开着才接管
-      if (t.clientX < 42 && t.clientY < innerHeight * 0.9) { sx = t.clientX; sy = t.clientY; armed = true; }
-    }, { capture: true, passive: true });
-    document.addEventListener('touchmove', (e) => {
-      if (!armed || !alive()) return;
-      const t = e.touches[0];
-      const dx = t.clientX - sx, dy = Math.abs(t.clientY - sy);
-      if (dy > 60) { armed = false; return; }    // 竖向滑动 = 滚动，不接管
-      if (dx > 28 && !tracked) {
-        tracked = true; armed = false;
-        e.preventDefault(); e.stopPropagation(); // 吞掉触摸，阻断系统手势识别
-        LOG('edge-swipe → back');
-        backOnce();                              // 程序化返回（走完整 popstate 分派）
-      }
-    }, { capture: true, passive: false });
-    document.addEventListener('touchend', () => { armed = false; }, { capture: true, passive: true });
-    document.addEventListener('touchcancel', () => { armed = false; }, { capture: true, passive: true });
-  })();
+  // v2.0.0：左缘滑动拦截（edgeGuard）已移除——不再拦截手势返回。
 
   // ---- 图片查看器（.ImageView）：放大的图片回到屏幕中央 ----
   // 真机实测（2026-10-08，用户反馈「评论中点击图片，没有在屏幕中间显示放大的图片」）：
@@ -2576,14 +2296,9 @@
   function start() {
     obs.observe(document.body, { childList: true, subtree: true, attributes: false });
     tick(); syncCommentModal();
-    // v1.9.16：清理旧版本（≤1.9.15 的「每进一次线程压一层 z2mThread」）留在标签历史里的
-    // 残留哨兵。刷新不会清 history，不清账的话用户第一次返回会先弹掉残留层 → 判据错位 →
-    // 出现「跳过评论页直接回问答页」。只在弹层没开时清（开着说明栈顶是本次的合法哨兵）。
-    if (!modalEl() && !threadBackArrow() && history.state
-        && (history.state.z2mThread === 1 || history.state.z2mComment === 1)) {
-      guardPushed = false;
-      drainSentinels();
-    }
+    // v2.0.0：旧版哨兵残留清理已随哨兵机制移除。若用户栈里还留着旧版压入的
+    // z2mComment/z2mThread 条目，浏览器返回时会多按一次才离开——属于一次性残留，
+    // 不再自动干预（避免任何形式的 history.back 调用）。
     window.addEventListener('resize', () => {
       // 横竖屏切换后 screen.width 会变：重算基准，再让 applyZoom 按新的可用宽校准 SW。
       // 这里可以安全地直接清扫描记忆（start() 在扫描记忆初始化之后才执行），不必等 tick 发现 SW 变化。
@@ -2606,7 +2321,7 @@
     obs.disconnect(); clearTimeout(timer); clearTimeout(zoomFixTimer); clearInterval(poll); st.remove();
     curZ = 1; document.documentElement.style.removeProperty('zoom');
   };
-  window.__z2mVersion = '1.9.28';   // 诊断口子：真机确认在跑的版本
+  window.__z2mVersion = '2.0.0';   // 诊断口子：真机确认在跑的版本
   window.__z2mTick = tick;
   window.__z2mSync = syncCommentModal;
   // 测试口子：单测直接调 holder 钳制（test-holder-pin.js 构造吹大场景后调它断言钳制效果）

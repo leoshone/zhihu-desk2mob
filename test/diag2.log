@@ -1,0 +1,12 @@
+[eval]:10
+const r=await Promise.race([C.evalJson(api,'(()=>({style:!!document.getElementById("z2m-style"),signin:location.href.includes("signin"),title:document.title.slice(0,26),hasCm:[...document.querySelectorAll("button")].some(b=>(b.textContent||"").includes("条评论")),gm:typeof GM!=='undefined'}))()',sid),new Promise((_,j)=>setTimeout(()=>j(new Error('t')),9000))]);
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+Expected ',', got 'undefined'
+
+SyntaxError: missing ) after argument list
+    at makeContextifyScript (node:internal/vm:185:14)
+    at compileScript (node:internal/process/execution:383:10)
+    at evalTypeScript (node:internal/process/execution:256:22)
+    at node:internal/main/eval_string:74:3
+
+Node.js v22.22.2

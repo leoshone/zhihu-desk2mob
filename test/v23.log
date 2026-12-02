@@ -1,0 +1,17 @@
+v = 2.3.0
+初始: {"len":1,"st":"z2mAnchor"}
+  PASS A0 锚点帧已建（state=z2mAnchor）
+[P1] 箭头可见 = 1 (进线程成功)
+线程态: {"len":1,"st":"z2mAnchor"}
+返回键后 tab 存活: true
+  PASS P1a 返回键后不退页
+返回键后箭头可见: 1
+  FAIL P1b 返回键收起线程（翻译成点‹评论回复）
+补帧后: {"len":1,"st":"z2mAnchor"}
+  PASS P1c 锚点帧已补回
+[P2] 箭头可见 = 2 (进线程成功)
+手势后 tab 存活: false
+  FAIL P2a 手势返回不退页
+
+===== v2.3.0 结果: 3 pass / 2 fail =====
+exit=1

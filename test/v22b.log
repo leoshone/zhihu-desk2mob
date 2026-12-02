@@ -1,0 +1,14 @@
+v = 2.2.0
+开评论: ok
+进线程: ok
+按钮状态: {"left":30,"top":1615,"w":294,"h":113,"vw":980,"vh":1908,"pos":"fixed","text":"评论回复","hitSelf":true}
+  PASS T1 position:fixed（已钉住）
+  PASS T2 靠左（left ≤ 60px）
+  FAIL T3 底部区域
+  PASS T4 可点（命中自身）
+  PASS T5 文本正确（评论回复）
+点击后箭头消失: true
+  PASS T6 点按钮返回列表（线程视图收起）
+
+===== v2.2.0 结果: 5 pass / 1 fail =====
+exit=1

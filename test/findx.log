@@ -1,0 +1,45 @@
+{
+ "modalRect": [
+  0,
+  0,
+  980,
+  5036
+ ],
+ "inTop": [
+  {
+   "tag": "DIV",
+   "cls": "css-tpyajk",
+   "aria": null,
+   "rect": [
+    0,
+    0,
+    980,
+    5036
+   ]
+  },
+  {
+   "tag": "DIV",
+   "cls": "css-1onritu",
+   "aria": null,
+   "rect": [
+    0,
+    0,
+    980,
+    135
+   ]
+  }
+ ],
+ "outside": [
+  {
+   "tag": "BUTTON",
+   "cls": "Button css-169m58j",
+   "aria": "关闭",
+   "rect": [
+    1070,
+    20,
+    60,
+    60
+   ]
+  }
+ ]
+}

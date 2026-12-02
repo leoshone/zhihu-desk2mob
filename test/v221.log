@@ -1,0 +1,16 @@
+v = 2.2.1
+开评论: ok
+进线程: ok
+按钮状态: {"left":40,"top":1769,"w":274,"h":100,"vw":980,"vh":1908,"pos":"fixed","text":"评论回复","hitSelf":true}
+  PASS T1 position:fixed（已钉住）
+  PASS T2 靠左（left ≤ 60px）
+  PASS T3 底部区域（zoom 换算含 safe-area 余量）
+  PASS T4 可点（命中自身）
+  PASS T5 文本正确（评论回复）
+×按钮: {"l":350,"bot":1868,"cx":490} | ‹回复 bot: undefined
+  FAIL T3b 两按钮底部对齐（bot 差 NaNpx）
+点击后箭头消失: true
+  PASS T6 点按钮返回列表（线程视图收起）
+
+===== v2.2.0 结果: 6 pass / 1 fail =====
+exit=1

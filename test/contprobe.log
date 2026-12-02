@@ -1,0 +1,18 @@
+{
+ "contRect": [
+  50,
+  36,
+  209,
+  64
+ ],
+ "contPos": "static",
+ "contText": "​评论回复",
+ "headerRect": [
+  50,
+  36,
+  209,
+  64
+ ],
+ "headerPos": "static",
+ "headerCls": "css-r4op92"
+}

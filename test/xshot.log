@@ -1,0 +1,19 @@
+saved x-now.png
+{
+ "btnColor": "rgb(68, 68, 68)",
+ "svgs": [
+  {
+   "cls": "Zi Zi--Close css-k6n6wr",
+   "color": "rgb(68, 68, 68)",
+   "fill": "rgb(255, 255, 255)",
+   "stroke": "none",
+   "paths": [
+    {
+     "fill": "rgb(255, 255, 255)",
+     "stroke": "none",
+     "d": "M5.619 4.381A.875.87"
+    }
+   ]
+  }
+ ]
+}

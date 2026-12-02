@@ -1,0 +1,18 @@
+[
+ {
+  "svgCls": "ZDI ZDI--ArrowLeftSmall24",
+  "rect": [
+   50,
+   37,
+   60,
+   60
+  ],
+  "headText": "​评论回复",
+  "chain": [
+   "SPAN.",
+   "DIV.css-1jm49l2",
+   "DIV.css-r4op92",
+   "DIV.css-1onritu"
+  ]
+ }
+]

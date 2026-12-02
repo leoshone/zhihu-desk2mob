@@ -1,0 +1,4 @@
+v = 2.3.0
+[before] {"len":1,"st":"z2mAnchor","arrow":1,"log":["26:30.120 close-bottom style installed","26:30.120 thread-back style installed"]}
+[after-1st] {"len":1,"st":"z2mAnchor","arrow":1,"log":["26:30.120 close-bottom style installed","26:30.120 thread-back style installed"]}
+[after-2nd] {"len":1,"st":"z2mAnchor","arrow":1,"log":["26:30.120 close-bottom style installed","26:30.120 thread-back style installed"]}

@@ -1,0 +1,23 @@
+v = 2.0.0
+[0 页面] {"v":"2.0.0","st":null,"mv":0,"ci":0,"xBtn":null,"ok":true}
+--- A. 删除项确认 ---
+  PASS A1 初始无哨兵残留 (st=null)
+[1a 弹层] {"v":"2.0.0","st":null,"mv":1,"ci":0,"xBtn":{"inView":false},"ok":true}
+  PASS A2 评论打开（弹层或内联）
+  PASS A3 ×按钮未被 relocation（保持知乎原始位置/视口外）
+  PASS A4 state 记录
+  PASS A5 v2.0.0 无哨兵 (st 无 z2m 前缀)
+--- B. 原生返回行为 ---
+[2 返回键] {"v":"2.0.0","st":null,"mv":1,"ci":0,"xBtn":{"inView":false},"ok":true}
+  PASS B1 返回键后 tab 存活（可继续评估）
+  (返回后知乎 tab 仍在——知乎/浏览器处理了弹层)
+  PASS B2 记录：返回行为=页面内(原生)
+--- C. 保留项回归 ---
+v = 2.0.0
+[3 重开评论] {"v":"2.0.0","st":null,"mv":1,"ci":0,"xBtn":{"inView":false},"ok":true}
+  PASS C1 评论再次打开
+弹层布局: {"left":0,"right":980,"vw":980,"fits":true}
+  PASS C3 弹层布局修正生效（卡片在视口内）
+
+===== 真机 v2.0.0 结果: 9 pass / 0 fail =====
+exit=0

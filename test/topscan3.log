@@ -1,0 +1,29 @@
+mv = 2
+{
+ "hdRect": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "hdPad": "0px 20px",
+ "hdDisplay": "flex",
+ "kids": [
+  {
+   "tag": "DIV",
+   "cls": "css-r4op92",
+   "t": 0,
+   "h": 0,
+   "text": "1074 条评论"
+  },
+  {
+   "tag": "DIV",
+   "cls": "css-97fdvh",
+   "t": 0,
+   "h": 0,
+   "text": "默认最新"
+  }
+ ],
+ "parentCls": "css-feetku",
+ "parentH": 0
+}

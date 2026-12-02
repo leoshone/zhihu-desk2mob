@@ -1,0 +1,13 @@
+进弹层: ok
+mv = 1
+×状态: {"left":1070,"top":20,"w":60,"h":60,"vw":980,"vh":1908,"pos":"absolute","leftCss":"429.001px","hitSelf":false}
+  FAIL M1 position:fixed（被钉住）
+  FAIL M2 left:50%（水平居中锚点）
+  FAIL M3 视觉水平居中
+  FAIL M4 底部区域
+  FAIL M5 可点（命中自身）
+点×后 mv = 1
+  FAIL M6 点击×关闭弹层
+
+===== v2.1.2 弹层态结果: 0 pass / 6 fail =====
+exit=1

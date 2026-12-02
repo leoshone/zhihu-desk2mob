@@ -1,0 +1,12 @@
+v = 2.1.0
+click try 0 ok
+  mv = 0
+click try 1 ok
+  mv = 0
+click try 2 ok
+  mv = 0
+click try 3 nf
+  mv = 0
+×位置: null
+FATAL: 弹层或×未就绪
+exit=1

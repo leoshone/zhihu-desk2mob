@@ -1,0 +1,11 @@
+{
+ "closeEls": [
+  {
+   "tag": "svg",
+   "cls": "[object SVGAnimatedString]",
+   "inModal": false
+  }
+ ],
+ "mv": 1,
+ "threadArrow": 1
+}

@@ -1,0 +1,16 @@
+v = 2.1.0
+弹层 mv = 0
+×位置: null
+  FAIL V1 ×按钮已钉住（dataset 标记）
+  FAIL V2 position:fixed
+  FAIL V3 水平居中（中心偏差≤30px）
+  FAIL V4 在底部区域（距底 <200px）
+  FAIL V5 在视口内
+  FAIL V6 命中测试命中自身（可点、未被遮挡）
+点×后 mv = 0
+  FAIL V7 点×关闭弹层
+重开后×: null
+  FAIL V8 重开后仍在底部中间
+
+===== v2.1.0 真机结果: 0 pass / 8 fail =====
+exit=1

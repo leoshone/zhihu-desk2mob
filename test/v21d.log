@@ -1,0 +1,25 @@
+v = 2.1.1
+click try 0 ok
+  mv = 0
+click try 1 ok
+  mv = 0
+click try 2 ok
+  mv = 0
+click try 3 nf
+  mv = 0
+click try 4 nf
+  mv = 0
+click try 5 nf
+  mv = 0
+悬浮×: {"id":"z2m-close-float","left":-55,"top":1744,"w":339,"h":115,"vw":980,"vh":1908,"pos":"fixed","vis":true,"hitSelf":true}
+  PASS V1 脚本自建悬浮按钮存在
+  PASS V2 position:fixed
+  FAIL V3 水平居中（偏差≤40px）
+  PASS V4 在底部区域
+  FAIL V5 可见且在视口内
+  PASS V6 命中测试命中自身（可点）
+点×后 mv = 0 | scrollY 51778 → 51778
+  PASS V7 点×生效（关弹层或滚回评论头部）
+
+===== v2.1.0 真机结果: 5 pass / 2 fail =====
+exit=1

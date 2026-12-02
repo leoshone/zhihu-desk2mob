@@ -1,0 +1,36 @@
+{
+ "all": 30,
+ "list": [
+  {
+   "cls": "Zi Zi--Edit QuestionButton-icon",
+   "inModal": false,
+   "w": 0
+  },
+  {
+   "cls": "Zi Zi--LabelRoundtable css-1tu59u4",
+   "inModal": false,
+   "w": 50
+  },
+  {
+   "cls": "Zi Zi--ArrowRight css-ouwgqw",
+   "inModal": false,
+   "w": 65
+  },
+  {
+   "cls": "Zi Zi--Edit QuestionButton-icon",
+   "inModal": false,
+   "w": 40
+  },
+  {
+   "cls": "Zi Zi--Like Button-zi t2ntD6J1DemdOdvh5FB4",
+   "inModal": false,
+   "w": 0
+  },
+  {
+   "cls": "Zi Zi--Comment Button-zi t2ntD6J1DemdOdvh5FB4",
+   "inModal": false,
+   "w": 0
+  }
+ ],
+ "modalClose": 0
+}

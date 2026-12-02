@@ -1,0 +1,14 @@
+点评论: ok 收起评论
+弹层 mv = 1
+弹层 mv2 = 1
+×状态: {"left":350,"top":1769,"w":279,"h":100,"vw":980,"vh":1908,"pos":"fixed","leftCss":"196.5px","hitSelf":true}
+  FAIL M1+M2 已钉住（fixed + left:50%）
+  PASS M3 水平居中
+  PASS M4 底部区域
+  PASS M5 可点
+  PASS M6 在视口内（未超出屏幕）
+点×后 mv = 0
+  PASS M7 点×关闭弹框
+
+===== v2.1.4 结果: 5 pass / 1 fail =====
+exit=1

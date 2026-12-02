@@ -1,0 +1,19 @@
+原版×按钮: {
+ "rect": [
+  1010,
+  20,
+  120,
+  120
+ ],
+ "inView": false,
+ "display": "block",
+ "pos": "absolute",
+ "z": "auto",
+ "chain": [
+  "BUTTON.Button css-169m58j",
+  "DIV.css-1aq8hf9",
+  "DIV.css-zbtg51",
+  "DIV",
+  "DIV"
+ ]
+}

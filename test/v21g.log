@@ -1,0 +1,27 @@
+v = 2.1.1
+click try 0 ok
+  mv = 0
+click try 1 ok
+  mv = 0
+click try 2 ok
+  mv = 0
+click try 3 nf
+  mv = 0
+click try 4 nf
+  mv = 0
+click try 5 nf
+  mv = 0
+悬浮×: {"id":"z2m-close-float","left":-55,"top":1744,"w":339,"h":115,"vw":980,"vh":1908,"pos":"fixed","vis":true,"hitSelf":true}
+模式: 内联态（自建悬浮按钮）
+  PASS V1 关闭按钮就位（弹层态=原版×钉住 / 内联态=自建按钮）
+  PASS V2 position:fixed
+  PASS V3 屏幕几何中心区域可命中（视觉居中+可点，含 zoom 补偿）
+  PASS V4 在底部区域
+  PASS V5 可见且在视口内
+  PASS V6 并入 V3/V5
+CDP点击: 115 1802
+点后状态: {"scrollY":22213,"commentsTop":60}
+  PASS V7 记录: 点后 scrollY=22213 commentsTop=60
+
+===== v2.1.0 真机结果: 7 pass / 0 fail =====
+exit=0

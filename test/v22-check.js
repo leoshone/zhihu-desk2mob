@@ -14,7 +14,7 @@ const T = (p, ms) => Promise.race([p, new Promise((_, j) => setTimeout(() => j(n
   await C.sleep(15000);
   const v = await Promise.race([C.evalJson(api, 'window.__z2mVersion||null', sid), new Promise((_, j) => setTimeout(() => j(new Error('t')), 9000))]);
   console.log('v =', v);
-  if (v !== '2.2.3') { console.log('FATAL: not 2.2.3 (got ' + v + ')'); process.exit(1); }
+  if (v !== '2.2.5') { console.log('FATAL: not 2.2.5 (got ' + v + ')'); process.exit(1); }
 
   let pass = 0, fail = 0;
   const ck = (c, l) => { console.log((c ? '  PASS ' : '  FAIL ') + l); c ? pass++ : fail++; };
@@ -64,6 +64,17 @@ const T = (p, ms) => Promise.race([p, new Promise((_, j) => setTimeout(() => j(n
     return out;
   })()`, sid), 10000);
   console.log('背景:', JSON.stringify(bg));
+  // ×图标颜色检查（v2.2.4：应为黑色系）
+  const xcol = await T(C.evalJson(api, `(() => {
+    const x = document.querySelector('button[aria-label="关闭"]');
+    if (!x) return null;
+    const svg = x.querySelector('svg');
+    if (!svg) return null;
+    const cs = getComputedStyle(svg);
+    return { color: cs.color, fill: cs.fill, stroke: cs.stroke };
+  })()`, sid), 10000);
+  console.log('×图标颜色:', JSON.stringify(xcol));
+  ck(xcol && xcol.color === 'rgb(68, 68, 68)', 'T0b ×图标颜色 = #444（与文字一致）');
   ck(bg && bg.x && bg.x.bg.includes('0.55') && bg.back && bg.back.bg.includes('0.55'), 'T0 两按钮浅色半透明背景 (rgba 255,255,255,.55)');
   if (!ar) { console.log('FATAL: 按钮不存在'); process.exit(1); }
 

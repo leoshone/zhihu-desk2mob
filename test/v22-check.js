@@ -14,7 +14,7 @@ const T = (p, ms) => Promise.race([p, new Promise((_, j) => setTimeout(() => j(n
   await C.sleep(15000);
   const v = await Promise.race([C.evalJson(api, 'window.__z2mVersion||null', sid), new Promise((_, j) => setTimeout(() => j(new Error('t')), 9000))]);
   console.log('v =', v);
-  if (v !== '2.2.1') { console.log('FATAL: not 2.2.1 (got ' + v + ')'); process.exit(1); }
+  if (v !== '2.2.2') { console.log('FATAL: not 2.2.2 (got ' + v + ')'); process.exit(1); }
 
   let pass = 0, fail = 0;
   const ck = (c, l) => { console.log((c ? '  PASS ' : '  FAIL ') + l); c ? pass++ : fail++; };
@@ -60,6 +60,17 @@ const T = (p, ms) => Promise.race([p, new Promise((_, j) => setTimeout(() => j(n
   ck(ar.top + ar.h > ar.vh - 250, 'T3 底部区域（zoom 换算含 safe-area 余量）');
   ck(ar.hitSelf, 'T4 可点（命中自身）');
   ck(ar.text.indexOf('评论回复') !== -1, 'T5 文本正确（评论回复）');
+  // 顶部空白检查：头部条应已塌缩（可见高 <20px）
+  const hdH = await T(C.evalJson(api, `(() => {
+    const ms = [...document.querySelectorAll('.Modal-content')].filter(m => m.checkVisibility && m.checkVisibility({ opacityProperty: true, visibilityProperty: true }));
+    const m = ms.sort((a, b) => b.getBoundingClientRect().height - a.getBoundingClientRect().height)[0];
+    if (!m) return null;
+    let best = null;
+    for (const h of m.querySelectorAll('.css-1onritu')) { const r = h.getBoundingClientRect(); if (!best || r.height > best) best = r.height; }
+    return best === null ? null : Math.round(best);
+  })()`, sid), 10000);
+  console.log('头部条可见高:', hdH);
+  ck(hdH !== null && hdH < 20, 'T5b 头部空壳已塌缩（<20px）');
 
   // 对齐检查：×按钮与‹回复按钮同排（bot 差 ≤ 40px，zoom 换算余量）
   const xr = await T(C.evalJson(api, `(() => {

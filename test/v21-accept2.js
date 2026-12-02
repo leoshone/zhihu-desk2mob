@@ -24,11 +24,11 @@ const run = c => { try { execSync(c, { timeout: 10000, stdio: 'ignore' }); } cat
     try {
       sid = await C.attach(api, z.targetId);
       v = await T(C.evalJson(api, 'window.__z2mVersion||null', sid), 6000);
-      if (v === '2.1.1') break;
+      if (v === '2.1.2') break;
     } catch (e) { sid = null; }
   }
   console.log('v =', v);
-  if (v !== '2.1.1') { console.log('FATAL: not 2.1.1'); process.exit(1); }
+  if (v !== '2.1.2') { console.log('FATAL: not 2.1.2'); process.exit(1); }
 
   let pass = 0, fail = 0;
   const ck = (c, l) => { console.log((c ? '  PASS ' : '  FAIL ') + l); c ? pass++ : fail++; };
@@ -52,25 +52,22 @@ const run = c => { try { execSync(c, { timeout: 10000, stdio: 'ignore' }); } cat
     if (mv0 === 1) break;
   }
 
-  // ×/悬浮按钮检查（Quetta 内联态：无 [aria-label=关闭]，脚本自建 #z2m-close-float）
+  // ×检查（v2.1.2：只处理知乎原版 [aria-label=关闭]，不建任何新元素）
   const XR_EXPR = `(() => {
-    const b = document.getElementById('z2m-close-float') || document.querySelector('[aria-label="关闭"]');
+    const b = document.querySelector('[aria-label="关闭"]');
     if (!b) return null;
     const r = b.getBoundingClientRect();
     const cs = getComputedStyle(b);
     return {
-      id: b.id || null,
       left: Math.round(r.left), top: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height),
-      vw: innerWidth, vh: innerHeight, pos: cs.position, vis: r.width > 0 && r.height > 0,
+      vw: innerWidth, vh: innerHeight, pos: cs.position,
+      pinned: cs.position === 'fixed' && cs.left === '50%',
       hitSelf: (() => { const hit = document.elementFromPoint(Math.round(r.left + r.width / 2), Math.round(r.top + r.height / 2)); return hit ? (hit === b || b.contains(hit)) : false; })(),
     };
   })()`;
   const xr = await T(C.evalJson(api, XR_EXPR, sid), 12000);
-  console.log('悬浮×:', JSON.stringify(xr));
-  if (!xr) { console.log('FATAL: 无任何关闭按钮'); process.exit(1); }
-  // 判定当前态：弹层态（mv=1，原版×被钉）或内联态（float 按钮）
-  const modalMode = mv0 === 1;
-  console.log('模式:', modalMode ? '弹层态（原版×钉底部）' : '内联态（自建悬浮按钮）');
+  console.log('原版×:', JSON.stringify(xr));
+  if (!xr) { console.log('当前态无×（内联态正常，弹层态才有）；先进入弹层态再测'); }
 
   const cx = Math.round((xr.left + xr.w / 2) * xr.vw / Math.max(1, xr.w && 1 ? xr.vw : 1)); // 占位，实际用物理 tap
   // zoom 环境判据放宽：hitSelf=true 已同时证明「在视口内+可点」；居中看 fixed left:50% transform 生效即可（pinned由样式保证）

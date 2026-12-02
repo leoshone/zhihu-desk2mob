@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         知乎桌面版·手机单列适配 (Zhihu Desktop for Mobile)
 // @namespace    zhihu2mob
-// @version      2.1.1
+// @version      2.1.5
 // @description  v2.0.0 移除评论弹层的历史哨兵/返回键接管/左缘滑动拦截/×按钮接管（不稳定，返回行为完全交还浏览器与知乎）；保留弹层布局修正与内联评论滚动定位。在 Kiwi/Chrome「桌面版网站」模式下，把知乎桌面版重排为手机单列、正常字号。适配首页/问答/专栏，评论可正常展开收起；评论弹层支持返回键关闭，并修正其顶部不可达/右侧裁切（且**不再能被横向滑动推走**）；发布框去掉会撑高布局的「同时发布到想法」、按钮与头像尺寸归一；评论/正文里点开的图片查看器补偿反缩放，放大的图片回到屏幕中央显示（此前会整体跑出屏幕、只露一角；v1.4.16 起改为跟随知乎逐帧动画持续复位；**v1.4.17 起另支持正文图的第二种查看器——放大图直接挂在 body 下、类名全是 emotion hash，此前完全没被接管、图停在屏幕外**）；清掉右边缘残留的侧栏/页脚（帮助中心、举报中心、关于知乎等）；限制双指缩小——内容不会被缩到小于「恰好铺满」，不会变成半屏小字；正文字号按「屏上换算因子」微调（1.00，靠收窄列宽实现，不改 font-size）；**块状版式去掉内容列两侧的灰色留白，让块铺满整列（块与块之间的灰色间隔保留）**；隐藏首页「写想法」卡片里塌成竖排的「同步到圈子」、并把「发想法」按钮收进屏幕内完整可见；首页信息流的封面缩略图按正文行数定尺寸（默认 3 行，宽 190 → 152px），上下与文字精确对齐，正文在封面右侧与**下方**环绕（不再是窄列）；**卡片底部的「赞同 / 评论 / 收藏 …」操作栏在窄列里自动换行，右侧那几个按钮不再被屏幕裁掉（此前「赞同 7435 / 269 条评论 / 327 / 137 / 分享」只露到 327）**；问题页滚动后的吸顶标题栏里，「标题」与「关注问题」按钮压成一行（都缩小、标题左移，可见字数从 6.8 字提到 8.6 字）；**热榜页的条目缩略图按标题行数定尺寸（默认 2 行高，宽 190 → 81px），「N 万热度/分享」行收回文档流不再叠在摘要上（并连同知乎那块写死 190x105 的 ::after 灰色占位一起缩小，图片缩小后不再露灰边）**；**专栏页「推荐专栏」列表卡片里那张右侧的文章预览图也按正文行数缩小（默认 3 行，图底对齐第 3 行文字底），正文从第 4 行起回落全宽（不再是图片旁的窄列）**；**修掉圈子（PinItem）图文网格里缩略图被撑成竖图高、溢出格子盖住下方「评论」栏的问题**；**圈子页底部「与圈友分享你的想法…」浮动框下移、并在页面上水平居中（框内图标与文案保持知乎默认）**；**专栏文章底部「推荐阅读」横滑轮播改为第一张卡片对齐正文左缘、完整可见，其余卡片由右往左滑出可见（原版居中对齐会把第一张挤出屏幕左边、被裁掉）；且「推荐阅读」标题与第一张卡片都与正文一样保留左留白、不顶到手机边缘**；**登录/注册页（v1.4.18 起）去掉撑满首屏的背景插画、隐藏「打开知乎App」二维码推广面板，登录卡片占满整列——手机号/密码等输入区域不再被屏幕右缘裁掉**；**个人主页（v1.4.19 起）清掉桌面出血负 margin 与 content-box 撑宽、头像独立成行居中、名字/签名/「关注他·发私信」占满整行不再互相遮挡、正文解除 524px 写死宽度，顶部导航可横向滑动；v1.4.20 修复吸顶 tab 条 portal 叠在顶部导航上的错乱；v1.4.21 隐藏顶部导航壳的横向滚动条（新内核下显示为「关注」下方灰色横线）**；**v1.5.0 适配知乎 2026-11 改版（新增桌面左侧栏 + 新顶部导航 LeanAppHeaderBar）：按几何特征识别并隐藏左侧栏（入口在顶栏都有，属去重不砍功能），内容区壳与列容器解除桌面写死宽（1104/784px）收回满宽，内容壳内拒绝收缩的 320px 右栏（个人主页/搜索页把内容挤成 38px 竖排的元凶）一并隐藏，问题页隐藏按钮行左侧 24px 竖排数据窄条（好问题/评论/关注/浏览在窄列糊成一片），个人主页隐藏新版吸顶 tab 条 portal（.ProfileMain-contents），圈子页成员头像行允许换行（此前横排溢出屏幕 746px），新增 CFG.forceSW 调试口子供桌面环境复现真机窄列；v1.5.1 修右栏隐藏被记忆化挡住（搜索/个人主页的右栏异步渲染，首拍处理时不存在、之后永远漏网，真机 search 页 main 被挤成 38px 竖排——右栏与内容壳改每拍重查）；走查 8 页（首页/热榜/问答/专栏/个人主页/登录/圈子/搜索）DOM 断言全部 0 溢出；v1.5.5 修顶部导航 tab 消失（tab 容器 flex-basis 704px 被窄行收缩压成 0，导航壳内全部 flex-shrink:0 靠横滑），问题页恢复 12px 侧边距（新版问题页去掉了块内边距、bleedEdges 前提失效致标题/按钮贴边）；v1.5.6b 修 wrap 条件漏洞（回答页按钮行本身 254px < 列宽，行宽条件永不成立 → wrap 改无条件写）；v1.5.6 修回答页（/question/x/answer/y）问题头三按钮与数据重叠（数据窄条被压成 0 宽，隐藏条件去掉宽度下限）、底部浮动操作栏加 12px 内边距不再贴边；v1.5.2 隐藏首页右缘竖排残留（创作中心/ICP 备案 24px 竖条）；v1.5.3 修复新版写想法卡片：快捷入口行（提问/写回答/发视频…）允许换行+文字 nowrap（此前被压成 54px 逐字竖排），「发想法」按钮壳移动到工具栏下方独立一行右对齐；v1.6.0~1.6.3 内容壳 40px padding 收敛为全站统一 16px（谷歌移动搜索/知乎 App 等主流一致，此前 52px 每侧、内容利用率仅 71%），底部浮动操作栏同步 16px（此前画在 x=298 溢出列外，relative 左移会压到视频图标）**；v1.9.17 重写评论「回复线程」的返回键语义——不再用 display 手术模拟视图切换（真机上会把知乎自己的切换钉死，导致「第二次点查看全部回复点不动」），改为返回时点知乎自带的 ‹（实测要打到它的父级 SPAN，点 svg 图标本身无效）原生回列表，历史哨兵恒为一层且用户手动退层时主动撤回——「从回复页返回却跳过评论页直接回问答页」「按了返回没反应」「关掉评论弹层要多按一次返回」「关弹层的关闭动画里连按返回会直接退出问答页」等错位问题一并消失；v1.9.20 起每拍校验「弹层/线程可见 ⇔ 栈顶有哨兵」的不变式（消灭一切补压空窗），且弹层关闭失败时自动放行返回键（宁可关不掉也不吞键卡死）。提示：需配合浏览器「请求桌面版网站」开关使用；未开桌面模式时脚本自动不生效。
 // @match        https://www.zhihu.com/*
 // @match        https://zhuanlan.zhihu.com/*
@@ -1138,80 +1138,6 @@
 
   let modalWasOpen = false;  // 上一拍的弹层开关状态
 
-  // ---- v2.1.0：知乎原版 × 关闭按钮 → 弹层底部中间 ----
-  // 知乎把 [aria-label=关闭] 放在卡片右外侧（desktop 坐标 x=1010，视口 980 → 右侧出界），
-  // 且桌面窄列下看不见。实测该按钮功能完好（完整指针序列点击可关弹层）。
-  // 方案：CSS fixed 定位钉在视口底部中间，尺寸/圆角做成拇指易点的悬浮胶囊。
-  // ⚠️ 只动样式不动事件：按钮原生 click 链路（React 委托）照常工作。
-  function relocateCloseToBottom() {
-    const b = document.querySelector('[aria-label="关闭"]');
-    if (!b) return;
-    if (b.dataset.z2mBottom === '1') return;
-    b.dataset.z2mBottom = '1';
-    const st = b.style;
-    st.setProperty('position', 'fixed', 'important');
-    st.setProperty('left', '50%', 'important');
-    st.setProperty('bottom', 'calc(24px + env(safe-area-inset-bottom, 0px))', 'important');
-    st.setProperty('top', 'auto', 'important');
-    st.setProperty('right', 'auto', 'important');
-    st.setProperty('transform', 'translateX(-50%)', 'important');
-    st.setProperty('width', '120px', 'important');
-    st.setProperty('height', '44px', 'important');
-    st.setProperty('z-index', '210', 'important');   // 高于弹层遮罩(203)与卡片
-    st.setProperty('background', 'rgba(40,40,40,.82)', 'important');
-    st.setProperty('color', '#fff', 'important');
-    st.setProperty('border-radius', '22px', 'important');
-    st.setProperty('box-shadow', '0 2px 10px rgba(0,0,0,.35)', 'important');
-    st.setProperty('display', 'flex', 'important');
-    st.setProperty('align-items', 'center', 'important');
-    st.setProperty('justify-content', 'center', 'important');
-    // 知乎按钮里是 svg 图标（含"关闭"aria-label），横排胶囊里让图标水平居中
-    const svg = b.querySelector('svg');
-    if (svg) {
-      svg.style.setProperty('width', '22px', 'important');
-      svg.style.setProperty('height', '22px', 'important');
-      svg.style.setProperty('transform', 'rotate(90deg)', 'important');  // 侧向箭头 → 朝下"收起"语义
-    }
-    LOG('close button → bottom-center');
-  }
-
-  // v2.1.0b：内联评论态（Quetta 窄列）没有知乎的 × DOM，自建悬浮「收起」按钮。
-  // 显示条件：任一 .Comments-container 主体在视口内；点击 = 平滑滚回该评论区顶部
-  // （「收起评论列表视点」回到问答流），不碰历史栈。
-  function ensureFloatClose() {
-    // 找视口内的评论区
-    let target = null;
-    for (const c of document.querySelectorAll('.Comments-container')) {
-      if (getComputedStyle(c).display === 'none') continue;
-      const r = c.getBoundingClientRect();
-      if (r.height > 300 && r.top < innerHeight * 0.8 && r.bottom > 0) { target = c; break; }
-    }
-    let f = document.getElementById('z2m-close-float');
-    if (!target) { if (f) f.remove(); return; }
-    if (!f) {
-      f = document.createElement('button');
-      f.id = 'z2m-close-float';
-      f.setAttribute('aria-label', '收起评论');
-      f.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-size:15px;font-weight:600;margin-left:4px">收起评论</span>';
-      f.style.cssText = 'position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);'
-        + 'display:flex;align-items:center;justify-content:center;padding:0 26px;height:46px;'
-        + 'background:rgba(40,40,40,.85);color:#fff;border:none;border-radius:23px;'
-        + 'box-shadow:0 2px 12px rgba(0,0,0,.4);z-index:210;cursor:pointer;'
-        + 'font-family:inherit;-webkit-tap-highlight-color:transparent;';
-      f.addEventListener('click', (e) => {
-        e.preventDefault(); e.stopPropagation();
-        const c = document.querySelector('.Comments-container');
-        const y = c ? c.getBoundingClientRect().top + scrollY - 60 : scrollY - 600;
-        try { window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (err) { window.scrollTo(0, Math.max(0, y)); }
-        LOG('float-close → scroll to comments top');
-      }, true);
-      document.body.appendChild(f);
-      LOG('float-close created');
-    } else if (f.parentElement !== document.body) {
-      document.body.appendChild(f);
-    }
-  }
-
   // ⚠️ v1.9.16：`.Modal-content` 在页面上**恒存在一份隐藏预渲染副本**（真机实测：
   //   内联评论展开时，DOM 里那个 .Modal-content 的卡片 opacity:0 / translateY(20px)，
   //   屏幕上根本看不见）。旧版 modalEl() 直接 querySelector 第一个，于是「以为弹层开着」
@@ -1303,10 +1229,48 @@
   }
 
   // 每拍同步弹层状态（v2.0.0：不再压/撤哨兵，只做关闭边沿的滚动锚点恢复与布局修正）
+  // ---- v2.1.0：评论弹框原版 × 按钮（右上角外侧，.Zi--Close）→ 移到弹框底部中间 ----
+  // 仅此一处改动：纯 CSS 样式表规则，不动按钮事件链（原版 click 功能实测完好），
+  // 不建任何新元素，不碰其他任何布局。
+  function installCloseBottomStyle() {
+    if (document.getElementById('z2m-close-bottom-style')) return;
+    const st = document.createElement('style');
+    st.id = 'z2m-close-bottom-style';
+    // [aria-label="关闭"] 即那个 .Zi--Close 图标所在的 button（桌面版在弹框右上角外侧）。
+    // 全局匹配：知乎页面上该 aria-label 只此一处（已探明按钮父链是 body 直下独立 DIV）。
+    st.textContent = [
+      'body button[aria-label="关闭"] {',
+      '  position: fixed !important;',
+      '  left: 50% !important;',
+      '  top: auto !important;',
+      '  right: auto !important;',
+      '  bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;',
+      '  transform: translateX(-50%) !important;',
+      '  width: 112px !important;',
+      '  height: 40px !important;',
+      '  z-index: 214 !important;',
+      '  background: rgba(40,40,40,.85) !important;',
+      '  color: #fff !important;',
+      '  border-radius: 20px !important;',
+      '  box-shadow: 0 2px 12px rgba(0,0,0,.4) !important;',
+      '  display: flex !important;',
+      '  align-items: center !important;',
+      '  justify-content: center !important;',
+      '  padding: 0 !important;',
+      '}',
+      'body button[aria-label="关闭"] svg {',
+      '  transform: rotate(90deg) !important;   /* × 旋转为朝下「收起」箭头 */',
+      '}',
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(st);
+    LOG('close-bottom style installed');
+  }
+
   function syncCommentModal() {
     const open = !!modalEl();
     if (open && !modalWasOpen) {
       modalWasOpen = true;
+      installCloseBottomStyle();
     } else if (!open && modalWasOpen) {
       modalWasOpen = false;
       // 从「回复线程弹层」关闭时恢复滚动锚点：关闭后知乎把视口留在回答正文深处，
@@ -1317,8 +1281,7 @@
         setTimeout(() => { try { window.scrollTo(0, anchor.y); } catch (e) {} }, 120);
       }
     }
-    if (open) { fixCommentModal(); relocateCloseToBottom(); }
-    ensureFloatClose();
+    if (open) fixCommentModal();
     revealInlineComments();
   }
 
@@ -2396,7 +2359,7 @@
     obs.disconnect(); clearTimeout(timer); clearTimeout(zoomFixTimer); clearInterval(poll); st.remove();
     curZ = 1; document.documentElement.style.removeProperty('zoom');
   };
-  window.__z2mVersion = '2.1.1';   // 诊断口子：真机确认在跑的版本
+  window.__z2mVersion = '2.1.5';   // 诊断口子：真机确认在跑的版本
   window.__z2mTick = tick;
   window.__z2mSync = syncCommentModal;
   // 测试口子：单测直接调 holder 钳制（test-holder-pin.js 构造吹大场景后调它断言钳制效果）

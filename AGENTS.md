@@ -55,6 +55,20 @@ test/                       CDP 真机/模拟器测试与诊断探针（见 test
 
 ## 核心契约（改代码前必读）
 
+### v2.x 评论导航按钮（v2.0.0~2.2.6 定案）
+
+- **不接管返回键/历史**：哨兵 pushState、popstate 分派、edgeGuard 左缘拦截、
+  closeCommentModal/Escape 通道已全部移除（历史证明不稳定：残留错位/selfPop 吞分派/
+  递归触发/预测式返回手势竞争）。返回行为完全交还浏览器与知乎。`CFG.commentBack=false`。
+- 底部两按钮（「‹ 评论回复」左下、「收起×」底中）**纯 CSS 样式表**实现
+  （`installThreadBackStyle` / `installCloseBottomStyle`，start() 统一安装）：
+  fixed + 胶囊化，浅色半透明 `rgba(255,255,255,.55)`，文字/图标 `#444`。
+- ⚠️ **改 svg 图标颜色必须打到 `svg path` 层**——知乎把 fill 写死在 path 上
+  （svg 层的 color/fill 改了也白改，截图验收是唯一可信）。
+- ⚠️ 样式表规则对知乎重渲染免疫，**优先用样式表而不是逐节点改 style**
+  （内联样式会被重渲染冲掉）。
+- 头部空壳塌缩：`css-1onritu:has(.css-r4op92)` height:0（按钮钉走后释放顶部占位）。
+
 ### 反缩放
 
 - `html{zoom} = visW / SW`（visW = visualViewport.width），目标是内容恰好铺满（fitRatio=1），
@@ -123,14 +137,15 @@ test/                       CDP 真机/模拟器测试与诊断探针（见 test
 
 ## 已知未修（不要当成新 bug 去追）
 
-1. 弹层原生「关闭」按钮仍在屏幕外（`right:-60px`），退出由返回手势承担。
-2. 专栏页比问答页多一层常驻 62px 吸顶文章头，可能压住「滚到顶部对齐」的内容（截图复现不稳，未动手）。
-3. `test-idea-option` 的「调出发布框」不稳（固定偏移扫滚动 + focus 判据有缺陷）——已如实报错，
+1. 专栏页比问答页多一层常驻 62px 吸顶文章头，可能压住「滚到顶部对齐」的内容（截图复现不稳，未动手）。
+2. `test-idea-option` 的「调出发布框」不稳（固定偏移扫滚动 + focus 判据有缺陷）——已如实报错，
    要恢复判别力需改定位方式。与列宽无关。
-4. `test-counterzoom` 的 ②③ 稳定失败、①② 间歇失败（均为既有问题、与版本无关，判据见上）。
-5. 顶部导航右侧热榜词条/搜索框被裁一截（横滑容器初始位置，可滑到）——可接受，不修。
-6. `test-actions-wrap` 最后一条「最右按钮都在列宽内」在当前知乎构建上稳定 FAIL
+3. `test-counterzoom` 的 ②③ 稳定失败、①② 间歇失败（均为既有问题、与版本无关，判据见上）。
+4. 顶部导航右侧热榜词条/搜索框被裁一截（横滑容器初始位置，可滑到）——可接受，不修。
+5. `test-actions-wrap` 最后一条「最右按钮都在列宽内」在当前知乎构建上稳定 FAIL
    （v1.9.2 前 stash 对照同样失败，既有问题；与吸底/holder 修正无关）。
+6. `test-comment-back.js` 中残留哨兵相关断言（v2.0.0 已移除哨兵机制，该测试待重写）——
+   跑它会有过期 FAIL，评论交互验收用 `test/v22-check.js` / `test/v214-check.js`（真机）代替。
 
 ## 吸底栏/holder 专项（详见 docs/design-decisions.md §13）
 

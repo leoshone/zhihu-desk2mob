@@ -31,14 +31,14 @@ CDP 端口转发**每轮 shell 都会丢失**，所以 `cdp.js` 在加载时会�
 
 真机上先各开一个页面（测试会自行复制新标签页，但需要一个「样板标签页」来确定 URL）：
 
-- 回答页 `www.zhihu.com/question/.../answer/...` —— 给 `test-comment-back.js`
+- 回答页 `www.zhihu.com/question/.../answer/...` —— 给 `test-comment-back.js`、`v22-check.js`/`v214-check.js`（评论导航按钮验收）
 - 问题页（任意 `www.zhihu.com/question/...`）—— 给 `test-question-actions.js`
 - 专栏页 `zhuanlan.zhihu.com/p/...` —— 给 `test-idea-option.js`
 - 文章页 `zhuanlan.zhihu.com/p/...` —— 给 `test-reco-carousel.js`（「推荐阅读」在文章末尾）
 - 圈子页 `www.zhihu.com/ring-feeds` —— 给 `test-ring-comment.js`、`test-idea-box.js`
 
 ```bash
-node test-comment-back.js --installed    # 评论弹层：返回键关闭 + 溢出定位修正
+node test-comment-back.js --installed    # 评论弹层：溢出定位修正（⚠️ 哨兵断言已过期——v2.0.0 移除哨兵，评论交互验收用 v22-check.js / v214-check.js）
 node test-idea-option.js  --installed    # 发布框：隐藏「同时发布到想法」+ 发布按钮完整可见
 node test-avatar.js       --installed    # 发布框：头像不被拉高、与评论列表头像同尺寸
 node test-rightrail.js    --installed    # 首页右边缘：侧栏/页脚残留已清除（且正文列没被误伤）

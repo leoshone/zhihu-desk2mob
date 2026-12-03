@@ -1662,11 +1662,9 @@
   // 定位方式与 hideIdeaOption 完全一致：按文案 XPath → 向上收成「除该文案外不含其它文字」的
   // 最大祖先 —— 这样能带上它自己的图标，又**不会误伤同一行右侧的「发想法」按钮**
   // （那个按钮的祖先文案里还有「发想法」三个字）。
-  let circleSyncBox = null;
+  const circleSyncDone = new WeakSet();
   function hideCircleSync() {
     if (!CFG.hideCircleSync) return;
-    if (circleSyncBox && circleSyncBox.isConnected) return;
-    circleSyncBox = null;
     // 廉价前置判断：该文案只出现在首页的「写想法」卡片里，而那张卡片必然带 .WriteArea。
     // 没有它就直接跳过 —— 否则这条 XPath 会在每一个没有该卡片的页面上每拍全量重跑一次。
     if (!document.querySelector('.WriteArea')) return;
@@ -1677,18 +1675,20 @@
       snap = document.evaluate("//*[contains(., '" + Q + "')]", document, null,
         XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
     } catch (e) { return; }
-    let label = null;
+    // v2.3.1：WeakSet 集合缓存（替换单元素缓存）——收起态与点开输入框的展开态
+    // 各有一个「同步到圈子」实例（真机实测），单缓存会漏掉第二个。
     for (let i = 0; i < snap.snapshotLength; i++) {
       const el = snap.snapshotItem(i);
-      if (strip(el.textContent) === Q) label = el;
+      if (strip(el.textContent) !== Q) continue;
+      let box = el;
+      while (box.parentElement && strip(box.parentElement.textContent).replace(Q, '') === '') {
+        box = box.parentElement;
+      }
+      if (circleSyncDone.has(box)) continue;
+      circleSyncDone.add(box);
+      box.style.setProperty('display', 'none', 'important');
+      LOG('circle-sync hidden');
     }
-    if (!label) return;
-    let box = label;
-    while (box.parentElement && strip(box.parentElement.textContent).replace(Q, '') === '') {
-      box = box.parentElement;
-    }
-    box.style.setProperty('display', 'none', 'important');
-    circleSyncBox = box;
   }
 
   // ---- 让发布框那一行放得下「发布」按钮 ----

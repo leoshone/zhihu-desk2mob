@@ -55,14 +55,17 @@ test/                       CDP 真机/模拟器测试与诊断探针（见 test
 
 ## 核心契约（改代码前必读）
 
-### v2.x 评论导航按钮（v2.0.0~2.2.6 定案）
+### v2.x 评论导航按钮（v2.0.0~2.2.8 定案）
 
 - **不接管返回键/历史**：哨兵 pushState、popstate 分派、edgeGuard 左缘拦截、
   closeCommentModal/Escape 通道已全部移除（历史证明不稳定：残留错位/selfPop 吞分派/
   递归触发/预测式返回手势竞争）。返回行为完全交还浏览器与知乎。`CFG.commentBack=false`。
-- 底部两按钮（「‹ 评论回复」左下、「收起×」底中）**纯 CSS 样式表**实现
+- 底部按钮（「‹ 评论回复」「收起×」）**同位互斥**显示在底部中间，纯 CSS 样式表实现
   （`installThreadBackStyle` / `installCloseBottomStyle`，start() 统一安装）：
   fixed + 胶囊化，浅色半透明 `rgba(255,255,255,.55)`，文字/图标 `#444`。
+  线程态（DOM 有 ZDI ArrowLeft）显示‹回复并隐藏×（`body:has(...)` 规则），弹层态显示×。
+- ⚠️ 改样式表后必须同步 bump `@version` 与 `__z2mVersion`（两者都要，漏一个会导致
+  真机验证脚本版本断言失败——v2.2.8 时踩过）。
 - ⚠️ **改 svg 图标颜色必须打到 `svg path` 层**——知乎把 fill 写死在 path 上
   （svg 层的 color/fill 改了也白改，截图验收是唯一可信）。
 - ⚠️ 样式表规则对知乎重渲染免疫，**优先用样式表而不是逐节点改 style**

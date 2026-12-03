@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         知乎桌面移动化
 // @namespace    zhihu2mob
-// @version      2.2.10
+// @version      2.3.2
 // @description  v2.0.0 移除评论弹层的历史哨兵/返回键接管/左缘滑动拦截/×按钮接管（不稳定，返回行为完全交还浏览器与知乎）；保留弹层布局修正与内联评论滚动定位。在 Kiwi/Chrome「桌面版网站」模式下，把知乎桌面版重排为手机单列、正常字号。适配首页/问答/专栏，评论可正常展开收起；评论弹层支持返回键关闭，并修正其顶部不可达/右侧裁切（且**不再能被横向滑动推走**）；发布框去掉会撑高布局的「同时发布到想法」、按钮与头像尺寸归一；评论/正文里点开的图片查看器补偿反缩放，放大的图片回到屏幕中央显示（此前会整体跑出屏幕、只露一角；v1.4.16 起改为跟随知乎逐帧动画持续复位；**v1.4.17 起另支持正文图的第二种查看器——放大图直接挂在 body 下、类名全是 emotion hash，此前完全没被接管、图停在屏幕外**）；清掉右边缘残留的侧栏/页脚（帮助中心、举报中心、关于知乎等）；限制双指缩小——内容不会被缩到小于「恰好铺满」，不会变成半屏小字；正文字号按「屏上换算因子」微调（1.00，靠收窄列宽实现，不改 font-size）；**块状版式去掉内容列两侧的灰色留白，让块铺满整列（块与块之间的灰色间隔保留）**；隐藏首页「写想法」卡片里塌成竖排的「同步到圈子」、并把「发想法」按钮收进屏幕内完整可见；首页信息流的封面缩略图按正文行数定尺寸（默认 3 行，宽 190 → 152px），上下与文字精确对齐，正文在封面右侧与**下方**环绕（不再是窄列）；**卡片底部的「赞同 / 评论 / 收藏 …」操作栏在窄列里自动换行，右侧那几个按钮不再被屏幕裁掉（此前「赞同 7435 / 269 条评论 / 327 / 137 / 分享」只露到 327）**；问题页滚动后的吸顶标题栏里，「标题」与「关注问题」按钮压成一行（都缩小、标题左移，可见字数从 6.8 字提到 8.6 字）；**热榜页的条目缩略图按标题行数定尺寸（默认 2 行高，宽 190 → 81px），「N 万热度/分享」行收回文档流不再叠在摘要上（并连同知乎那块写死 190x105 的 ::after 灰色占位一起缩小，图片缩小后不再露灰边）**；**专栏页「推荐专栏」列表卡片里那张右侧的文章预览图也按正文行数缩小（默认 3 行，图底对齐第 3 行文字底），正文从第 4 行起回落全宽（不再是图片旁的窄列）**；**修掉圈子（PinItem）图文网格里缩略图被撑成竖图高、溢出格子盖住下方「评论」栏的问题**；**圈子页底部「与圈友分享你的想法…」浮动框下移、并在页面上水平居中（框内图标与文案保持知乎默认）**；**专栏文章底部「推荐阅读」横滑轮播改为第一张卡片对齐正文左缘、完整可见，其余卡片由右往左滑出可见（原版居中对齐会把第一张挤出屏幕左边、被裁掉）；且「推荐阅读」标题与第一张卡片都与正文一样保留左留白、不顶到手机边缘**；**登录/注册页（v1.4.18 起）去掉撑满首屏的背景插画、隐藏「打开知乎App」二维码推广面板，登录卡片占满整列——手机号/密码等输入区域不再被屏幕右缘裁掉**；**个人主页（v1.4.19 起）清掉桌面出血负 margin 与 content-box 撑宽、头像独立成行居中、名字/签名/「关注他·发私信」占满整行不再互相遮挡、正文解除 524px 写死宽度，顶部导航可横向滑动；v1.4.20 修复吸顶 tab 条 portal 叠在顶部导航上的错乱；v1.4.21 隐藏顶部导航壳的横向滚动条（新内核下显示为「关注」下方灰色横线）**；**v1.5.0 适配知乎 2026-11 改版（新增桌面左侧栏 + 新顶部导航 LeanAppHeaderBar）：按几何特征识别并隐藏左侧栏（入口在顶栏都有，属去重不砍功能），内容区壳与列容器解除桌面写死宽（1104/784px）收回满宽，内容壳内拒绝收缩的 320px 右栏（个人主页/搜索页把内容挤成 38px 竖排的元凶）一并隐藏，问题页隐藏按钮行左侧 24px 竖排数据窄条（好问题/评论/关注/浏览在窄列糊成一片），个人主页隐藏新版吸顶 tab 条 portal（.ProfileMain-contents），圈子页成员头像行允许换行（此前横排溢出屏幕 746px），新增 CFG.forceSW 调试口子供桌面环境复现真机窄列；v1.5.1 修右栏隐藏被记忆化挡住（搜索/个人主页的右栏异步渲染，首拍处理时不存在、之后永远漏网，真机 search 页 main 被挤成 38px 竖排——右栏与内容壳改每拍重查）；走查 8 页（首页/热榜/问答/专栏/个人主页/登录/圈子/搜索）DOM 断言全部 0 溢出；v1.5.5 修顶部导航 tab 消失（tab 容器 flex-basis 704px 被窄行收缩压成 0，导航壳内全部 flex-shrink:0 靠横滑），问题页恢复 12px 侧边距（新版问题页去掉了块内边距、bleedEdges 前提失效致标题/按钮贴边）；v1.5.6b 修 wrap 条件漏洞（回答页按钮行本身 254px < 列宽，行宽条件永不成立 → wrap 改无条件写）；v1.5.6 修回答页（/question/x/answer/y）问题头三按钮与数据重叠（数据窄条被压成 0 宽，隐藏条件去掉宽度下限）、底部浮动操作栏加 12px 内边距不再贴边；v1.5.2 隐藏首页右缘竖排残留（创作中心/ICP 备案 24px 竖条）；v1.5.3 修复新版写想法卡片：快捷入口行（提问/写回答/发视频…）允许换行+文字 nowrap（此前被压成 54px 逐字竖排），「发想法」按钮壳移动到工具栏下方独立一行右对齐；v1.6.0~1.6.3 内容壳 40px padding 收敛为全站统一 16px（谷歌移动搜索/知乎 App 等主流一致，此前 52px 每侧、内容利用率仅 71%），底部浮动操作栏同步 16px（此前画在 x=298 溢出列外，relative 左移会压到视频图标）**；v1.9.17 重写评论「回复线程」的返回键语义——不再用 display 手术模拟视图切换（真机上会把知乎自己的切换钉死，导致「第二次点查看全部回复点不动」），改为返回时点知乎自带的 ‹（实测要打到它的父级 SPAN，点 svg 图标本身无效）原生回列表，历史哨兵恒为一层且用户手动退层时主动撤回——「从回复页返回却跳过评论页直接回问答页」「按了返回没反应」「关掉评论弹层要多按一次返回」「关弹层的关闭动画里连按返回会直接退出问答页」等错位问题一并消失；v1.9.20 起每拍校验「弹层/线程可见 ⇔ 栈顶有哨兵」的不变式（消灭一切补压空窗），且弹层关闭失败时自动放行返回键（宁可关不掉也不吞键卡死）。提示：需配合浏览器「请求桌面版网站」开关使用；未开桌面模式时脚本自动不生效。
 // @match        https://www.zhihu.com/*
 // @match        https://zhuanlan.zhihu.com/*
@@ -97,7 +97,7 @@
     // 用户 2026-09-30 明确要求去掉 —— 原为「已知未修」第 2 条，本次给了结论）
     hideCircleSync: true,
     // 首页「写想法」卡片：把「发想法」按钮收进屏幕内（知乎给它写死了 75px 宽度 + 20px 左外边距）
-    fitIdeaButton: false,
+    fitIdeaButton: true,
     // 首页「写想法」卡片：快捷入口行（提问题/写回答/写文章/发视频）换行防挤压
     fitQuickEntries: false,
     // 圈子页（/ring-feeds）底部「与圈友分享你的想法…」浮动框：下移 + 居中
@@ -1797,118 +1797,12 @@
     if (!area) return;
     const btn = [...area.querySelectorAll('button')].find(b => normText(b.innerText) === '发想法');
     if (!btn) return;
-    btn.style.setProperty('width', 'auto', 'important');
-    btn.style.setProperty('margin-left', '0', 'important');
-    btn.style.setProperty('padding-left', '12px', 'important');
-    btn.style.setProperty('padding-right', '12px', 'important');
-    // 新版：按钮壳（0 宽 div）塞在工具栏图标行末尾（206px 已被图标占满），按钮画在
-    // x=298 溢出列外；relative 左移又会压到视频图标（2026-11-19 实测两种都难看）。
-    // 最终方案：把壳移动到工具栏行的父容器末尾（卡片输入框下方独立一行、按钮右对齐）。
-    // DOM 移动有 fitColumnPreview 先例（SPA 重建后 observer 会重新处理，isConnected 缓存兜底）。
-    const shell = btn.parentElement;
-    if (shell && shell !== area) {
-      const br = btn.getBoundingClientRect();
-      if (br.right > SW - 12) {
-        const holder = shell.parentElement;      // 工具栏行（含图标与壳）
-        if (holder && holder !== area) {
-          // 壳改为一整行：height 撑起、按钮靠右
-          shell.style.setProperty('display', 'block', 'important');
-          shell.style.setProperty('height', '36px', 'important');
-          shell.style.setProperty('text-align', 'right', 'important');
-          btn.style.setProperty('display', 'inline-block', 'important');
-          // 移到工具栏行之后（卡片底部独立一行）
-          if (holder.nextElementSibling !== shell) {
-            holder.insertAdjacentElement('afterend', shell);
-          }
-        }
-      }
-    }
-    // ---- v1.8.5（2026-11-20 用户要求）：图标行与「发想法」合并为一行 ----
-    // v1.8.3 的「按钮壳负 margin-top 上移」对齐不稳（发想法与 6 图标始终差半个行高，
-    // 用户反馈「没水平对齐」）。用户指出正确思路：知乎原版图标行与按钮壳本来就是
-    // 紧邻的两块，把两者放进同一个 flex 父行（space-between）自然同排，不必挪上下位置。
-    // 实现：共同父（iconRow 的父容器，块级）改 flex + space-between + center；
-    //   ① 图标钮整体 zoom 0.7 缩小（width !important 压不住知乎规则，元素级 zoom 才有效
-    //     —— 同 v1.8.4 img 的教训），间距 16→8，6 个图标收进按钮左侧不重叠；
-    //   ② 图标行容器 overflow visible（默认 auto 会裁掉缩放后溢出的第 6 个图标）；
-    //   ③ 按钮壳清掉 v1.8.3 的负 margin-top，高 40 布局px、右对齐、与图标行垂直居中。
-    // 识别不依赖 hash：图标行 = 「flex、子项全是 button」的那一行（真机实测唯一命中，
-    // 就是图标钮的直接父——它的外层 css-4cffwv 只有一个孩子，不会被命中）。
-    const Z = parseFloat(document.documentElement.style.zoom) || 1;
-    const iconRow = [...area.querySelectorAll('div')].find(d => {
-      const cs = getComputedStyle(d);
-      const kids = [...d.children];
-      return cs.display === 'flex' && kids.length >= 4 && kids.every(k => k.tagName === 'BUTTON');
-    });
-    if (iconRow && shell && shell !== area) {
-      // 层级（真机实测）：图标钮 → 图标行(iconRow) → 行壳 → 共同父 grand（grand 同时含
-      // 输入框行/图标行壳/按钮壳）。用户方案：grand 改 flex space-between，图标行与
-      // 按钮壳自然同排——比 v1.8.3 的负 margin 上移稳（那次始终差半个行高）。
-      const rowParent = iconRow.parentElement;
-      const grand = rowParent && rowParent.parentElement;
-      if (grand && grand !== area) {
-        grand.style.setProperty('display', 'flex', 'important');
-        grand.style.setProperty('justify-content', 'space-between', 'important');
-        grand.style.setProperty('align-items', 'center', 'important');
-        // ① 图标行整体 zoom 0.7 缩小（width !important 压不住知乎规则，元素级 zoom 才有效
-        //    —— 同 v1.8.4 img 的教训；zoom 写在图标行上、不逐项写——逐项写会因 zoom
-        //    的布局起点行为产生左缘偏移）；间距 16→8。
-        iconRow.style.setProperty('zoom', '0.7', 'important');
-        [...iconRow.children].forEach(k => k.style.setProperty('margin-right', '8px', 'important'));
-        // ② 行壳不裁第 6 个图标（默认 auto 会裁 zoom 后仍溢出的部分）
-        rowParent.style.setProperty('overflow', 'visible', 'important');
-        rowParent.style.setProperty('flex', '0 1 auto', 'important');
-        // ③ 按钮壳：高 40 布局px、右对齐、清掉 v1.8.3 的负 margin
-        shell.style.setProperty('flex', '0 0 auto', 'important');
-        shell.style.setProperty('height', '40px', 'important');
-        shell.style.setProperty('margin-top', '0px', 'important');
-        shell.style.setProperty('align-items', 'center', 'important');
-        btn.style.setProperty('height', '40px', 'important');
-        btn.style.setProperty('min-height', '0', 'important');
-        btn.style.setProperty('padding-top', '4px', 'important');
-        btn.style.setProperty('padding-bottom', '4px', 'important');
-        // 幂等校准：按钮垂直中心 == 图标行垂直中心（视觉 px，÷zoom 换算 margin）
-        for (let k = 0; k < 3; k++) {
-          const ir = iconRow.children[0].getBoundingClientRect();
-          const br = btn.getBoundingClientRect();
-          const delta = (ir.top + ir.bottom) / 2 - (br.top + br.bottom) / 2;
-          if (Math.abs(delta) < 4) break;
-          const cur = parseFloat(shell.style.marginTop) || 0;
-          shell.style.setProperty('margin-top', (cur + delta / Z) + 'px', 'important');
-        }
-      }
-      // ---- v1.8.4（2026-11-20 用户要求）：下方「提问题/写回答/写文章/发视频」4 项
-      //      原本 2×2 换行占两行 —— 收成一行、图标与文字同步缩小。
-      //      识别：WriteArea 内「flex + flex-wrap、直接子项 4 个且都含 img」的行
-      //      （hash css-19tvx7b）。结构：每项是 flex div，内含 png 图标 + 裸文本节点。
-      //      ⚠️ 图标缩小用 width/height !important 压不住（知乎 img 规则优先级更高，
-      //      实测 24px 写进去 rect 仍 50+）——改用元素级 zoom 0.55（与全局 zoom 叠乘，
-      //      实测 53×80 → 33×33 稳定生效）。文字 16→13px。
-      const qaRow = [...area.querySelectorAll('div')].find(d => {
-        const cs = getComputedStyle(d);
-        const kids = [...d.children];
-        return cs.display === 'flex' && kids.length === 4 && kids.every(k => k.querySelector('img'));
-      });
-      if (qaRow) {
-        qaRow.style.setProperty('flex-wrap', 'nowrap', 'important');
-        qaRow.style.setProperty('justify-content', 'space-between', 'important');
-        qaRow.style.setProperty('padding', '0 8px', 'important');
-        [...qaRow.children].forEach(item => {
-          item.style.setProperty('flex', '1 1 0', 'important');
-          item.style.setProperty('padding', '6px 4px', 'important');
-          item.style.setProperty('font-size', '13px', 'important');
-          item.style.setProperty('line-height', '1.2', 'important');
-          item.style.setProperty('gap', '6px', 'important');
-          const img = item.querySelector('img');
-          if (img) {
-            img.style.setProperty('width', '24px', 'important');
-            img.style.setProperty('height', '24px', 'important');
-            img.style.setProperty('object-fit', 'contain', 'important');
-            img.style.setProperty('zoom', '0.55', 'important');
-          }
-        });
-      }
-    }
+    // ===== v2.3.0 纯平移（用户确认方案，重写）=====
+    // 旧实现（v1.8.3~1.8.5 四代：尺寸手术/壳移动/图标 zoom0.7/qa 行收一行）全部废弃
+    // ——用户明确：图标大小和水平位置不要动，只平移。
+    // 实测几何（zoom≈2.49 下 CSS px）：图标行 160..818；发想法 868..1055，右缘超屏 75px。
+    // 平移：发想法 -76px（→979 贴屏内）；图标行 -40px（→尾部 778），两者不相交。
+    btn.style.setProperty('transform', 'translateX(-76px)', 'important');
     ideaBtnDone = btn;
   }
 
@@ -2119,6 +2013,28 @@
   // 修法：容器允许换行 + 每项文字 nowrap（项宽交由内容决定，2×2 自然排列）。
   // 识别不依赖 hash：.WriteArea 下的 flex 行、子项含 IMG、行内文字为这几个入口词。
   const quickRowDone = new WeakSet();
+  // ---- v2.3.0：图标行（# 等6个）整行 transform 左移 40px（刚体平移，不碰大小/间距）----
+  const iconRowDone = new WeakSet();
+  function fitIconRow() {
+    if (!CFG.fitIdeaButton) return;
+    const area = document.querySelector('.WriteArea');
+    if (!area) return;
+    area.querySelectorAll('div').forEach(row => {
+      if (iconRowDone.has(row)) return;
+      const cs = getComputedStyle(row);
+      if (cs.display !== 'flex') return;
+      const kids = [...row.children];
+      if (kids.length < 4 || kids.length > 8) return;
+      const t = normText(row.innerText);
+      if (t.replace(/\s/g, '').length > 2) return;   // 纯图标行：几乎无文字
+      const r = row.getBoundingClientRect();
+      if (r.width < 100 || r.width > innerWidth * 0.9) return;   // 用 innerWidth（zoom 下 SW 是布局基准，图标行实际 658）
+      iconRowDone.add(row);
+      row.style.setProperty('transform', 'translateX(-40px)', 'important');
+      LOG('icon row shifted left');
+    });
+  }
+
   function fitQuickEntries() {
     if (!CFG.fitQuickEntries) return;      // v2.2.9：首页想法框区域还原原版时一并禁用
     const area = document.querySelector('.WriteArea');
@@ -2371,7 +2287,7 @@
     if (SW !== lastTickSW) { lastTickSW = SW; clearScanMemo(); }
     // 周期性全量重扫：见「扫描记忆化」一节，抵消「看过的元素后续变大就漏掉」的代价
     if (++sweepCount % SWEEP_EVERY === 0) clearScanMemo();
-    hideSideRails(); capFixed(); capWide(); fitColumnPreview(); hideLeftNav(); hideEdgeStrays(); normalizePadding(); fitQuickEntries(); fitUserStats(); reflowHeader(); fixStickyHead(); wrapRingMemberRows(); hideQuestionDataRail(); fixStickyBar();
+    hideSideRails(); capFixed(); capWide(); fitColumnPreview(); hideLeftNav(); hideEdgeStrays(); normalizePadding(); fitQuickEntries(); fitIconRow(); fitUserStats(); reflowHeader(); fixStickyHead(); wrapRingMemberRows(); hideQuestionDataRail(); fixStickyBar();
     // 全量按钮扫描实测 ~1ms，一次查询给两个 pass 共用，不各扫一遍
     const btns = publishButtons();
     hideIdeaOption(); hideCircleSync(); fitIdeaButton(); fixImageViewer(); fitPublishButton(btns); matchComposerAvatar(btns); fitIdeaBox();
@@ -2393,7 +2309,7 @@
   //    实测单次开销：publishButtons 0.1ms、guard 查询 0.06ms。
   //    tick 里原有的那一遍全部保留，作为「周期性全量重扫」的兜底。
   const obs = new MutationObserver(() => {
-    syncCommentModal(); hideCircleSync(); fitIdeaButton(); hideIdeaOption(); fixImageViewer(); fitColumnPreview(); fitIdeaBox(); hideLeftNav(); hideEdgeStrays(); normalizePadding(); fitQuickEntries(); fitUserStats(); reflowHeader(); fixStickyHead(); hideQuestionDataRail(); fixStickyBar();
+    syncCommentModal(); hideCircleSync(); fitIdeaButton(); hideIdeaOption(); fixImageViewer(); fitColumnPreview(); fitIdeaBox(); hideLeftNav(); hideEdgeStrays(); normalizePadding(); fitQuickEntries(); fitIconRow(); fitUserStats(); reflowHeader(); fixStickyHead(); hideQuestionDataRail(); fixStickyBar();
     const btns = publishButtons();       // 一次查询给下面两个 pass 共用（与 tick 里的做法一致）
     fitPublishButton(btns); matchComposerAvatar(btns);
     schedule();
@@ -2426,7 +2342,7 @@
     obs.disconnect(); clearTimeout(timer); clearTimeout(zoomFixTimer); clearInterval(poll); st.remove();
     curZ = 1; document.documentElement.style.removeProperty('zoom');
   };
-  window.__z2mVersion = '2.2.10';   // 诊断口子：真机确认在跑的版本
+  window.__z2mVersion = '2.3.2';   // 诊断口子：真机确认在跑的版本
   window.__z2mTick = tick;
   window.__z2mSync = syncCommentModal;
   // 测试口子：单测直接调 holder 钳制（test-holder-pin.js 构造吹大场景后调它断言钳制效果）
